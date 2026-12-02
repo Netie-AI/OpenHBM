@@ -1,0 +1,6 @@
+# Required functional coverage bins for agent-eval func_cov scoring.
+ecc_mode.clean_roundtrip
+ecc_mode.single_bit
+ecc_mode.single_symbol
+ecc_mode.double_symbol
+ecc_mode.ecc_parity_bit

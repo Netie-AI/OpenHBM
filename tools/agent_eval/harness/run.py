@@ -30,7 +30,7 @@ from .stages.elab import stage_elab
 from .stages.formal import stage_formal
 from .stages.lint import stage_lint
 from .stages.mutation import stage_mutation
-from .stages.sim import stage_func_cov, stage_sim
+from .stages.sim import stage_dv_hygiene, stage_func_cov, stage_sim
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -48,7 +48,8 @@ def evaluate_ip(ip_name: str, *, run_mutation: bool = True, run_formal: bool = T
             work=Path(tmp),
             repo_root=REPO_ROOT,
         )
-        for fn in (stage_lint, stage_elab, stage_sim, stage_func_cov):
+        # dv_hygiene is weight-0 hard-fail only (vacuous asserts); see sim.py.
+        for fn in (stage_lint, stage_elab, stage_sim, stage_func_cov, stage_dv_hygiene):
             scoring.stages.append(fn(ctx))
         if run_formal:
             scoring.stages.append(stage_formal(ctx))

@@ -114,7 +114,7 @@ async def _step(
 
 
 @cocotb.test()
-async def test_corner_tick_refill_credit(dut) -> None:
+async def test_sc01_corner_tick_refill_credit(dut) -> None:
     cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
     m = _model()
     await _reset(dut)
@@ -126,7 +126,7 @@ async def test_corner_tick_refill_credit(dut) -> None:
 
 
 @cocotb.test()
-async def test_corner_prac_pending_and_ack(dut) -> None:
+async def test_sc02_corner_prac_pending_and_ack(dut) -> None:
     cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
     m = _model()
     await _reset(dut)
@@ -145,7 +145,7 @@ async def test_corner_prac_pending_and_ack(dut) -> None:
 
 
 @cocotb.test()
-async def test_corner_credit_exhaust_alert(dut) -> None:
+async def test_sc03_corner_credit_exhaust_alert(dut) -> None:
     cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
     m = _model()
     await _reset(dut)
@@ -178,18 +178,25 @@ async def test_corner_credit_exhaust_alert(dut) -> None:
 
 
 @cocotb.test()
-async def test_corner_credit_release_path(dut) -> None:
+async def test_sc04_corner_credit_release_path(dut) -> None:
+    """Ack + credit_release after PRAC arm must clear pending under lockstep."""
     cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
     m = _model()
     await _reset(dut)
-    await _step(dut, m, tick=1)
+    th = _thresh()
+    bg, ba, row = 1, 2, 0x111
+    for _ in range(th + 1):
+        await _step(dut, m, act=1, bg=bg, ba=ba, row=row)
+    assert int(dut.drfm_pending_o.value) == 1
+    await _step(dut, m, ack=1, rel=1)
+    assert int(dut.drfm_pending_o.value) == 0
     await _step(dut, m, tick=1, rel=1)
     _touch("credit", "release_with_tick_pulse")
     _write_coverage()
 
 
 @cocotb.test()
-async def test_corner_decay_defers_overflow(dut) -> None:
+async def test_sc05_corner_decay_defers_overflow(dut) -> None:
     """tREFW tick decays counters — keeps PRAC calm after bursts."""
     cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
     m = _model()
@@ -198,13 +205,17 @@ async def test_corner_decay_defers_overflow(dut) -> None:
     row = 0xCAFE & ((1 << 17) - 1)
     for _ in range(max(th // 2, 4)):
         await _step(dut, m, act=1, bg=3, ba=3, row=row)
+    pending_before = int(dut.drfm_pending_o.value)
     await _step(dut, m, tick=1)
+    # Decay must not raise pending; half-threshold hammer stays below arm.
+    assert int(dut.drfm_pending_o.value) <= pending_before
+    assert int(dut.drfm_pending_o.value) == 0, "half-threshold + decay must not arm DRFM"
     _touch("drfm", "decay_via_tick")
     _write_coverage()
 
 
 @cocotb.test()
-async def test_crt_thousand_seeds(dut) -> None:
+async def test_sc06_crt_thousand_seeds(dut) -> None:
     cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
 
     pkt = None
@@ -253,17 +264,32 @@ async def test_crt_thousand_seeds(dut) -> None:
 
 
 @cocotb.test()
-async def test_pyvsc_constrained_pkg(dut) -> None:
-    """Extra pyvsc guard — keeps constrained-random infra alive when pyvsc is installed."""
-    if vsc is None:
-        return
+async def test_sc07_pyvsc_constrained_pkg(dut) -> None:
+    """Constrained (pyvsc) or fallback PRNG stimulus — always locksteps DUT."""
+    cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
+    m = _model()
+    await _reset(dut)
+    rng = py_random.Random(0xC0FFEE)
+    pkt = None
+    if vsc is not None:
 
-    @vsc.randobj
-    class Tin:  # type: ignore[misc]
-        def __init__(self):
-            self.x = vsc.rand_uint_t(4)
+        @vsc.randobj
+        class Tin:  # type: ignore[misc]
+            def __init__(self):
+                self.bg = vsc.rand_uint_t(2)
+                self.ba = vsc.rand_uint_t(2)
+                self.row = vsc.rand_uint_t(17)
 
-    t = Tin()
-    for _ in range(32):
-        t.randomize()  # type: ignore[attr-defined,no-untyped-call]
-        assert int(t.x) < 16
+        pkt = Tin()
+
+    for _ in range(64):
+        if pkt is not None:
+            pkt.randomize()  # type: ignore[attr-defined,no-untyped-call]
+            bg, ba, row = int(pkt.bg), int(pkt.ba), int(pkt.row)
+        else:
+            bg = rng.randrange(0, 4)
+            ba = rng.randrange(0, 4)
+            row = rng.randrange(0, 1 << 17)
+        await _step(dut, m, act=1, bg=bg, ba=ba, row=row)
+    _touch("crt", "pyvsc_dut_lockstep")
+    _write_coverage()

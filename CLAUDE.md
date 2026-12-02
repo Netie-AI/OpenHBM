@@ -152,7 +152,8 @@ Common needs and their canonical primitive:
 - Memory-mapped front-end: AXI4 (full, not Lite) on the channel data path,
   APB on the CSR path. Use `axi_pkg` from `hw/vendor/pulp_common_cells/`.
 - Tile-link cache-coherent option: TileLink-C, vendored separately when needed.
-- DRAM PHY boundary: DFI 5.x. Definition lives in `hw/ip/hbm4_phy_shim/data/`.
+- DRAM PHY boundary: DFI 5.x. Channel DFI types live in
+  `hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_dfi_pkg.sv` until `hw/ip/hbm4_phy_shim/` exists.
 - Vendor IP boundary: not allowed without a `docs/rfcs/` ADR.
 
 ---
@@ -191,6 +192,9 @@ hw/ip/<ip>/dv/
 
 - Functional coverage via `cocotb-coverage`. Target: >=95% on protocol
   cross-coverage, 100% on FSM transitions.
+- Cocotb test function names MUST include `_scNN_` (NN = two+ digits) or
+  start with `test_scNN_` (e.g. `test_sc01_clean_roundtrip`); scenario IDs
+  are repo-local, not JEDEC (`util/lint/check_scenario_ids.py`).
 - Mutation coverage via `mcy`. Target: >=80% killed mutants on any module
   authored or substantially edited by an AI agent.
 
@@ -203,6 +207,13 @@ them. Examples:
 - `sva_lib/apb_assertions.sv`
 - `sva_lib/fsm_oh.sv` (one-hot FSM monitor)
 - `sva_lib/no_x.sv` (no X propagation on observable outputs after reset)
+
+### 8.4 Ticket verify co-location (mandatory)
+
+Every ticket acceptance **must** include at least one of: **cocotb**,
+**formal**, or a **non-vacuous doc-check**. RTL-only PRs are not closable.
+Full shipment shape: `docs/process/TICKET_CONTRACT.md` (EPIC-H03 / PRD-001
+verification law).
 
 ---
 
@@ -280,6 +291,12 @@ will not merge.
   `docs/agent-prompts/<ip>.md` before generating any code for that IP.
 - ALWAYS run `make agent-eval IP=<ip>` before opening a PR. The score must
   be >=80/100.
+- Ticket acceptance **must** include cocotb **or** formal **or** a
+  non-vacuous doc-check (see s8.4 and `docs/process/TICKET_CONTRACT.md`).
+- Epic exit / PR: `make agent-eval` score >=80, a **named**
+  `hw/ip/<ip>/dv/coverplan.txt`, and hard-fail on `assert True` and empty
+  coverplan false-greens (EPIC-H03; Cortex
+  `2026-08-03_openhbm-jesd-falsegreen.md`).
 - NEVER fabricate citations. If you reference a paper, the DOI/arXiv ID must
   resolve. If you reference a repo, the URL must be live.
 - NEVER paste JEDEC spec text directly. The clean-room summary at
@@ -331,14 +348,10 @@ source ~/oss-cad-suite/environment && \
 
 For Makefile targets, rely on the existing `unexport PYTHONHOME` / `unexport PYTHONPATH` guards plus `source ~/oss-cad-suite/environment` at the top of any recipe that calls sby, verilator, or yosys. Never override these guards.
 
-cat >> CLAUDE.md << 'EOF'
-
 ## Formal verification (SBY/Yosys) rules
+
 - Yosys cannot parse `import pkg::*;` in module headers.
 - ALL `.sby` targets MUST use a `sv2v`-flattened file as input.
-- The pattern is: sv2v pkg.sv top.sv wrapper.sv > flat.v, then SBY reads flat.v only.
-- Never add `import` statements inside fpv/ wrapper files.
-- The flat.v file is generated, never hand-edited. Add it to .gitignore.
-EOF
-
-echo "hw/ip/*/fpv/*_flat.v" >> .gitignore
+- The pattern is: `sv2v pkg.sv top.sv wrapper.sv > flat.v`, then SBY reads `flat.v` only.
+- Never add `import` statements inside `fpv/` wrapper files.
+- The `flat.v` file is generated, never hand-edited (see `.gitignore` `*_flat.v`).

@@ -1,0 +1,32 @@
+# Copyright 2026 The Netie Open HBM Authors
+# SPDX-License-Identifier: Apache-2.0
+#
+# H09 QoS / dual-AXI coverplan (TICKET-H09-04 / EPIC-H09).
+#
+# Canonical named coverplan for founder F8 second-port QoS:
+#   Port-1 LPU AXI present + admits traffic
+#   QoS class priority (P0 > P1 > P2 > P3)
+#   Anti overwrite-queue / backpressure under contention
+#   Same-class DWRR bandwidth between host and LPU
+#
+# Phase-1 leaf bins stay in coverplan.txt (axi / multichan).
+# Phase-1 E2E bins stay in hw/subsystems/hbm4_ctrl_path/dv/coverplan_e2e.txt
+# -- do NOT rename or merge those surfaces into this file.
+#
+# Status: H09-04 coverplan + directed _scNN_ LANDED in
+#         dv/tests/test_qos_anti_overwrite.py (sc42..sc45; sc41 retained).
+#         Prefer Docker openhbm-sim:local for full-chip cocotb; bare Windows
+#         runs the directed pytest model/RTL surface (honest residual).
+#         Do NOT claim LPU mesh (H10) or JESD270-4A compliance.
+#         Traceback: hw/ip/hbm4_ctrl/dv/README.md
+#
+# Scenario IDs <-> tests:
+#   sc42 <-> test_sc42_lpu_second_port_present
+#   sc43 <-> test_sc43_qos_priority_class_preferred
+#   sc44 <-> test_sc44_anti_overwrite_backpressure
+#   sc45 <-> test_sc45_qos_same_class_bandwidth_dwrr
+#
+qos.sc42_lpu_second_port_present
+qos.sc43_priority_class_preferred
+qos.sc44_anti_overwrite_backpressure
+qos.sc45_same_class_bandwidth_dwrr

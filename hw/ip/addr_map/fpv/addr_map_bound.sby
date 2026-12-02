@@ -1,3 +1,7 @@
+# OpenHBM FPV: addr_map_bound
+# mode: bmc | engine: smtbmc bitwuzla | sv2v-flat required
+# See docs/formal/SCHEME.md
+
 [options]
 mode bmc
 depth 4

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<coverage><coverpoint name="ctrl_path_e2e"><bin name="sc01_wired_leafs_present" hits="1" /><bin name="sc02_phy_shim_dfi_bind" hits="1" /></coverpoint></coverage>

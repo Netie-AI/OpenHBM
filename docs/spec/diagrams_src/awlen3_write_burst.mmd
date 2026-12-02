@@ -1,0 +1,27 @@
+%% Clean-room skeleton: AXI awlen=3 (4 beats) write burst
+%% Each AXI beat maps to independent column CAS unless page-hit coalesced
+
+sequenceDiagram
+    autonumber
+    participant Host as AXI Master
+    participant AXI as hbm4_ctrl_axi4_slave
+    participant FSM as bank_fsm
+    participant DFI as dfi_bridge
+
+    Host->>AXI: AW (len=3)
+    Host->>AXI: W beat0 (wlast=0)
+    Note over AXI: CORE_REQ beat0
+    FSM->>DFI: ACT_fire (once, same row)
+    Note over FSM: RCD_done [SEE-SPEC]
+    FSM->>DFI: CAS_fire WR col0
+    Note over FSM,DFI: tCCD gap [SEE-SPEC] before next CAS
+    Host->>AXI: W beat1
+    AXI->>FSM: CORE_REQ beat1 (page hit)
+    FSM->>DFI: CAS_fire WR col1
+    Host->>AXI: W beat2
+    FSM->>DFI: CAS_fire WR col2
+    Host->>AXI: W beat3 (wlast=1)
+    FSM->>DFI: CAS_fire WR col3
+    Note over AXI: B channel after last CAS on bank (RTL ties to cmd_fire)
+    AXI-->>Host: B (OKAY)
+    Note over FSM: PRE after last WR + tWR + tRAS rules [SEE-SPEC]

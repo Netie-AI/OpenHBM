@@ -5,7 +5,9 @@
   "features": {
     "ghcr.io/devcontainers/features/git:1": {},
     "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": false
+    },
     "ghcr.io/devcontainers/features/python:1": {
       "version": "3.11",
       "installTools": false
@@ -13,7 +15,7 @@
     "ghcr.io/devcontainers-contrib/features/uv:1": {}
   },
 
-  "onCreateCommand": "bash .devcontainer/install_oss_cad_suite.sh",
+  "onCreateCommand": "sed -i 's/\r$//' .devcontainer/install_oss_cad_suite.sh && bash .devcontainer/install_oss_cad_suite.sh",
   "postCreateCommand": "uv sync && pre-commit install --install-hooks",
 
   "remoteEnv": {

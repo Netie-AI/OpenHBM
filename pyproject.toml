@@ -77,7 +77,7 @@ exclude = ["hw/vendor", "third_party", "build"]
 
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers"
-testpaths = ["tools/agent_eval/harness/tests", "util/tests"]
+testpaths = ["tools/agent_eval/harness/tests", "tools/agent_eval/tests", "util/tests"]
 
 [tool.uv]
 managed = true

@@ -1,0 +1,24 @@
+# OpenHBM FPV: hbm4_phy_shim_reset_idle
+# mode: bmc | engine: smtbmc bitwuzla | sv2v-flat required
+# See docs/formal/SCHEME.md
+# Soft name (no hard_fail keyword): thin shim reset/ACT invariants.
+
+[options]
+mode bmc
+depth 4
+timeout 120
+multiclock off
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+exec -- sh -c "sv2v -DOPENHBM_FPV hbm4_ctrl_dfi_pkg.sv hbm4_phy_shim.sv wrapper.sv > hbm4_phy_shim_reset_idle_flat.v"
+verilog_defines -D OPENHBM_FPV
+read_verilog hbm4_phy_shim_reset_idle_flat.v
+prep -top hbm4_phy_shim_reset_idle_wrapper
+
+[files]
+hbm4_ctrl_dfi_pkg.sv hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_dfi_pkg.sv
+hbm4_phy_shim.sv hw/ip/hbm4_phy_shim/rtl/hbm4_phy_shim.sv
+wrapper.sv hw/ip/hbm4_phy_shim/fpv/hbm4_phy_shim_reset_idle.sv

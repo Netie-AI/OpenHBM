@@ -1,3 +1,7 @@
+# OpenHBM FPV: ecc_rs_roundtrip
+# mode: bmc | engine: smtbmc bitwuzla | sv2v-flat required
+# See docs/formal/SCHEME.md
+
 [options]
 mode bmc
 depth 5

@@ -26,17 +26,21 @@ from .common import REPO_ROOT, FlowArgs, write_summary_stub
 FLOW_NAME = "ieda_sky130"
 IEDA_IMAGE = "iedaopensource/release:latest"
 
-# Demo script locations vary across iEDA Docker image revisions.
+# Demo script locations vary across iEDA Docker image revisions. Recent
+# `iedaopensource/release:latest` images ship only `/opt/ieda/bin/iEDA` and
+# no longer bundle sky130 demo flows; treat absence as an optional skip.
 _IEDA_SKY130_CANDIDATES = (
     "/opt/iEDA/scripts/sky130",
+    "/opt/ieda/script/sky130",
+    "/opt/ieda/scripts/sky130",
     "/iEDA/scripts/sky130",
     "/scripts/sky130",
     "/scripts/design/sky130_gcd",
 )
 
 
-def _ieda_run_script() -> str:
-    """Return a bash snippet that selects a sky130 demo dir or exits 1."""
+def _sky130_demo_select_script() -> str:
+    """Return bash that sets SKY130_DEMO or exits 1."""
     lines = [
         "set -euo pipefail",
         'SKY130_DEMO=""',
@@ -54,10 +58,29 @@ def _ieda_run_script() -> str:
             '  echo "iEDA sky130 demo scripts not found in image" >&2',
             "  exit 1",
             "fi",
-            'cp -r "$SKY130_DEMO" /tmp/sky130_run',
         ]
     )
     return "\n".join(lines) + "\n"
+
+
+def _probe_sky130_demo() -> str | None:
+    """Return sky130 demo dir inside the image, or None if absent."""
+    script = _sky130_demo_select_script() + 'echo "$SKY130_DEMO"\n'
+    proc = subprocess.run(
+        ["docker", "run", "--rm", IEDA_IMAGE, "bash", "-c", script],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    path = proc.stdout.strip()
+    return path or None
+
+
+def _ieda_run_script(demo_dir: str) -> str:
+    """Return bash that stages the known sky130 demo dir under /tmp."""
+    return f'set -euo pipefail\ncp -r "{demo_dir}" /tmp/sky130_run\n'
 
 
 def build(top: str) -> int:
@@ -74,8 +97,21 @@ def build(top: str) -> int:
             write_summary_stub(args, status=f"skipped: no RTL for {top}")
             return 0
 
+        demo_dir = _probe_sky130_demo()
+        if demo_dir is None:
+            write_summary_stub(
+                args,
+                status="skipped: sky130 demo scripts not in image (optional second-source)",
+            )
+            print(
+                "WARN: iEDA sky130 demo scripts not found in image; "
+                "skipping optional second-source flow",
+                file=sys.stderr,
+            )
+            return 0
+
         inner = (
-            _ieda_run_script() + f"cp {' '.join(rtl_files_in_repo)} /tmp/sky130_run/ && "
+            _ieda_run_script(demo_dir) + f"cp {' '.join(rtl_files_in_repo)} /tmp/sky130_run/ && "
             "cd /tmp/sky130_run && "
             "if [ -f run_iEDA.sh ]; then bash run_iEDA.sh; else python3 run_iEDA.py; fi && "
             f"mkdir -p /work/build/{top}/{FLOW_NAME}/job0 && "

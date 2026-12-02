@@ -86,3 +86,10 @@ dist/
 # JEDEC PDFs (NEVER commit these)
 *.pdf
 !docs/spec/*.pdf.placeholder
+
+# Devcontainer host-side caches (see .devcontainer/devcontainer.json "mounts").
+# On Windows, ${localEnv:HOME} is often unset -- the devcontainer config falls
+# back to ${localEnv:USERPROFILE}, so the cache lives under
+# %USERPROFILE%\.cache\oss-cad-suite (outside this repo). Ignored here too in
+# case a local copy ever ends up nested inside the workspace.
+.cache/oss-cad-suite/

@@ -11,6 +11,8 @@ package hbm4_ctrl_pkg;
   parameter int unsigned COL_W           = 6;
   parameter int unsigned NUM_BANKS       = BANK_GROUPS * BANKS_PER_BG;
 
+  // Cycle stubs for bring-up -- not JEDEC parametric truth.
+  // Production path: CSR from docs/spec/hbm4_timing.adoc ([SEE-SPEC]).
   parameter int unsigned T_RCD = 4;
   parameter int unsigned T_RAS = 10;
   parameter int unsigned T_RP  = 4;

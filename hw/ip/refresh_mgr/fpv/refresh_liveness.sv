@@ -49,7 +49,10 @@ module refresh_mgr_liveness_wrapper;
 
   logic [15:0]         pend_streak;
 
-`ifndef OPENHBM_FPV
+`ifdef OPENHBM_FPV
+  initial clk_i = 1'b0;
+  always #5 clk_i = ~clk_i;
+`else
   initial begin : g_clk_gen
     clk_i = 1'b0;
     forever #5 clk_i = ~clk_i;
@@ -98,15 +101,19 @@ module refresh_mgr_liveness_wrapper;
       .prac_overflow_alert_o(prac_overflow_alert_o)
   );
 
-`ifndef OPENHBM_FPV
+`ifdef OPENHBM_FPV
+  initial begin
+    rst_ni = 1'b0;
+    #20;
+    rst_ni = 1'b1;
+  end
+`else
   initial begin : g_boot
     rst_ni = 1'b0;
     @(posedge clk_i);
     @(posedge clk_i);
     rst_ni = 1'b1;
   end
-`else
-  initial rst_ni = 1'b1;
 `endif
 
   always_ff @(posedge clk_i or negedge rst_ni) begin : g_penstr
@@ -127,9 +134,8 @@ module refresh_mgr_liveness_wrapper;
 
   asm_fair_ack : assume property (
       @(posedge clk_i)
-
           disable iff (!rst_ni)
-        dut.drfm_pending_o |=> ##[1:14] drfm_ack_i);
+        drfm_pending_o |=> ##[1:14] drfm_ack_i);
 
 
 

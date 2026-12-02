@@ -1,0 +1,29 @@
+%% Clean-room skeleton: single write, closed bank
+%% Redraw in draw.io / Excalidraw; no JEDEC numeric labels
+
+sequenceDiagram
+    autonumber
+    participant Host as AXI Master
+    participant AXI as hbm4_ctrl_axi4_slave
+    participant FSM as bank_fsm + scheduler
+    participant DFI as dfi_bridge
+    participant PHY as phy_shim (missing)
+    participant DRAM as HBM4 stack
+
+    Host->>AXI: AW + W (addr, data, len=0)
+    Note over AXI: AXI_AW_accept, AXI_W_first_beat
+    AXI->>FSM: CORE_REQ_issue (bank,row,col,wr)
+    FSM->>DFI: ACT_fire
+    DFI->>DRAM: dfi ACT
+    Note over FSM,DRAM: RCD_done after tRCDWR [SEE-SPEC]
+    FSM->>DFI: CAS_fire (WR)
+    DFI->>DRAM: dfi WRITE
+    Note over DRAM: WL nCK after CAS [SEE-SPEC]
+    AXI->>DFI: WRDATA_launch (target: WL pipeline)
+    Note over AXI,DFI: RTL stub: wrdata_en same cycle, wdata zero
+    DFI->>PHY: dfi_wrdata_en + payload
+    PHY->>DRAM: WDQS + DQ beats (BL=8)
+    Note over DRAM: WR_recovery_done after tWR [SEE-SPEC]
+    FSM->>DFI: PRE_fire (after tRAS + tWR)
+    Note over FSM: RP_done after tRP [SEE-SPEC]
+    AXI-->>Host: B (OKAY)

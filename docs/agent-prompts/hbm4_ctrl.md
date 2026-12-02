@@ -50,7 +50,8 @@ hbm4_ctrl
 ## Back-end (PHY side)
 
 - **DFI 5.x** -- the JEDEC-aligned PHY interface. See
-  `hw/ip/hbm4_phy_shim/data/dfi5_subset.adoc` for the exact subset.
+  `hw/ip/hbm4_ctrl/doc/dfi_boundary_contract.md` for the Phase-1 subset
+  (types in `hbm4_ctrl_dfi_pkg` until phy_shim; EPIC-H06).
 - **Per-channel** -- each channel has its own DFI bus. The shim either
   drives a hardened HBM2/HBM3 PHY (Alveo U55C/U280, used as backstop) or
   a real HBM4 PHY (commercial, gated to Phase 3+).

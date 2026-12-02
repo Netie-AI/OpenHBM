@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="OpenHBM" version="24.7.0" pages="3">
+  <diagram id="chip-overview" name="Chip Overview">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Host
+AXI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="40" y="110" width="130" height="55" as="geometry"/></mxCell>
+        <mxCell id="3" value="APB CSR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="40" y="190" width="130" height="45" as="geometry"/></mxCell>
+        <mxCell id="4" value="hbm4_ctrl
+Phase-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="240" y="130" width="170" height="85" as="geometry"/></mxCell>
+        <mxCell id="5" value="addr_map" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="480" y="50" width="130" height="50" as="geometry"/></mxCell>
+        <mxCell id="6" value="bank machines" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="480" y="115" width="130" height="50" as="geometry"/></mxCell>
+        <mxCell id="7" value="ECC suite" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="480" y="180" width="130" height="50" as="geometry"/></mxCell>
+        <mxCell id="8" value="refresh_mgr" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="480" y="245" width="130" height="50" as="geometry"/></mxCell>
+        <mxCell id="9" value="DFI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="660" y="125" width="110" height="70" as="geometry"/></mxCell>
+        <mxCell id="10" value="phy_shim" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="820" y="90" width="120" height="45" as="geometry"/></mxCell>
+        <mxCell id="11" value="HBM PHY" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="820" y="150" width="120" height="45" as="geometry"/></mxCell>
+        <mxCell id="12" value="DRAM
+dramsim4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="820" y="210" width="120" height="50" as="geometry"/></mxCell>
+        <mxCell id="13" value="cdc (planned)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="660" y="260" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="14" value="mbist (planned)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="240" y="260" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="15" value="accel_core (planned)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="40" y="280" width="150" height="40" as="geometry"/></mxCell>
+        <mxCell id="16" value="refresh wired into ctrl (planned)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="480" y="320" width="180" height="40" as="geometry"/></mxCell>
+        <mxCell id="17" value="Data: AXI AW/W -&gt; decode -&gt; bank arb -&gt; DFI -&gt; PHY DQ" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="240" y="40" width="450" height="35" as="geometry"/></mxCell>
+        <mxCell id="18" edge="1" parent="1" source="2" target="4" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="19" edge="1" parent="1" source="3" target="4" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="20" edge="1" parent="1" source="4" target="5" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="21" edge="1" parent="1" source="4" target="6" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="22" edge="1" parent="1" source="4" target="7" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="23" edge="1" parent="1" source="4" target="8" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;dashed=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="24" edge="1" parent="1" source="6" target="9" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="25" edge="1" parent="1" source="5" target="9" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;dashed=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="26" edge="1" parent="1" source="9" target="10" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="27" edge="1" parent="1" source="10" target="11" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="28" edge="1" parent="1" source="11" target="12" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="eval-pipeline" name="Eval Pipeline">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Agent prompt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="40" y="180" width="110" height="50" as="geometry"/></mxCell>
+        <mxCell id="3" value="lint (10)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="190" y="180" width="90" height="50" as="geometry"/></mxCell>
+        <mxCell id="4" value="elab (10)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="310" y="180" width="90" height="50" as="geometry"/></mxCell>
+        <mxCell id="5" value="sim (25)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="430" y="180" width="90" height="50" as="geometry"/></mxCell>
+        <mxCell id="6" value="cov (20)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="550" y="180" width="90" height="50" as="geometry"/></mxCell>
+        <mxCell id="7" value="formal (20)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="670" y="180" width="100" height="50" as="geometry"/></mxCell>
+        <mxCell id="8" value="mutation (15)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="800" y="180" width="110" height="50" as="geometry"/></mxCell>
+        <mxCell id="9" value="score &gt;= 80
+PASS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="960" y="180" width="120" height="50" as="geometry"/></mxCell>
+        <mxCell id="10" edge="1" parent="1" source="2" target="3" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="11" edge="1" parent="1" source="3" target="4" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="12" edge="1" parent="1" source="4" target="5" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="13" edge="1" parent="1" source="5" target="6" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="14" edge="1" parent="1" source="6" target="7" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="15" edge="1" parent="1" source="7" target="8" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="16" edge="1" parent="1" source="8" target="9" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="17" value="refresh_mgr newest (20260512T010302Z)
+lint 0.24 | elab 1.0 | sim 0 | cov 1.0 | formal 0 HARD FAIL
+=&gt; total 0 / 100" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1" vertex="1" parent="1"><mxGeometry x="190" y="300" width="720" height="80" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="refresh-history" name="refresh_mgr score history">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="20260511T082200Z
+0/100
+formal HARD FAIL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="60" y="200" width="155" height="95" as="geometry"/></mxCell>
+        <mxCell id="3" value="20260511T083121Z
+54.1/100" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="235" y="200" width="155" height="95" as="geometry"/></mxCell>
+        <mxCell id="103" edge="1" parent="1" source="2" target="3" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="4" value="20260511T084005Z
+52.9/100
+elab regress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="410" y="200" width="155" height="95" as="geometry"/></mxCell>
+        <mxCell id="104" edge="1" parent="1" source="3" target="4" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="5" value="20260511T085613Z
+67.5/100
+peak" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="585" y="200" width="155" height="95" as="geometry"/></mxCell>
+        <mxCell id="105" edge="1" parent="1" source="4" target="5" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="6" value="20260512T010207Z
+0/100
+formal HARD FAIL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="760" y="200" width="155" height="95" as="geometry"/></mxCell>
+        <mxCell id="106" edge="1" parent="1" source="5" target="6" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="7" value="20260512T010302Z
+0/100
+newest" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="935" y="200" width="155" height="95" as="geometry"/></mxCell>
+        <mxCell id="107" edge="1" parent="1" source="6" target="7" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="8" value="refresh_mgr eval score history" style="text;html=1;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1" vertex="1" parent="1"><mxGeometry x="280" y="80" width="400" height="40" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

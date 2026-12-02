@@ -1,0 +1,54 @@
+﻿%% OpenHBM chip architecture (maturity colors)
+%% green = sim-proven leaf | yellow = partial | orange = eval failing | gray = planned
+%% H07 Mode B: path hosts u_addr_map + u_ecc + u_refresh_mgr. Dotted
+%% leaf->ctrl = ctrl leaf not yet parented under path. G7 = ctrl_path only.
+
+flowchart LR
+  subgraph host["Host / SoC"]
+    axi["AXI master"]
+    apb["APB CSR"]
+  end
+
+  subgraph path["hbm4_ctrl_path (H07-03 wired)"]
+    direction TB
+    am["addr_map u_addr_map"]
+    ctrl["hbm4_ctrl Phase-1"]
+    bm["bank machines"]
+    ecc["ECC suite u_ecc"]
+    ref["refresh_mgr u_refresh_mgr"]
+  end
+
+  subgraph dfi_path["DFI path"]
+    dfi["DFI interface"]
+  end
+
+  subgraph phy_dram["PHY / memory"]
+    shim["hbm4_phy_shim leaf"]
+    phy["HBM PHY"]
+    dram["DRAM / dramsim4"]
+  end
+
+  subgraph planned["Planned (not integrated)"]
+    cdc["cdc"]
+    mbist["mbist"]
+    accel["accel_core"]
+    e2e["H08: E2E coverplan (not started)"]
+  end
+
+  axi --> path
+  apb --> path
+  am -.-> ctrl
+  ecc -.-> ctrl
+  ref -.-> ctrl
+  ctrl --> bm --> dfi
+  dfi --> shim --> phy --> dram
+
+  classDef green fill:#d5e8d4,stroke:#82b366,color:#000
+  classDef yellow fill:#fff2cc,stroke:#d6b656,color:#000
+  classDef orange fill:#ffe6cc,stroke:#d79b00,color:#000
+  classDef gray fill:#f5f5f5,stroke:#666666,color:#000
+
+  class am,ecc,ref,shim green
+  class axi,apb,path,ctrl,bm,dfi yellow
+  class phy,dram,cdc,mbist,accel,e2e gray
+  class host,dfi_path,phy_dram,planned yellow

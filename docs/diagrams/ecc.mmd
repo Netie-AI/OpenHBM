@@ -1,0 +1,20 @@
+%% ecc leaf: RS(18,16) encode / decode with registered top
+%% Ref: hw/ip/ecc/doc/ecc.md — cores are 0-cycle; top is 2-cycle e2e
+
+flowchart TB
+  subgraph top["ecc top wrapper"]
+    inreg["inreg<br/>din_r / ecc_r"]
+    enc["ecc_encode<br/>combinational"]
+    dec["ecc_decode<br/>combinational"]
+    outreg["outreg"]
+  end
+
+  data_i["data_i[127:0]"] --> inreg
+  ecc_i["ecc_i[15:0]"] --> inreg
+  inreg --> enc
+  inreg --> dec
+  enc -->|"enc_ecc"| outreg
+  dec -->|"dec_data / syn / ce / ue"| outreg
+  outreg --> ecc_o["ecc_o[15:0]"]
+  outreg --> data_o["data_o[127:0]"]
+  outreg --> flags["syndrome_o / ce_o / ue_o"]

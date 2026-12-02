@@ -1,0 +1,32 @@
+%% Clean-room skeleton: single read, closed bank
+%% Redraw in draw.io / Excalidraw; no JEDEC numeric labels
+%% Ref: docs/spec/arrival_timeline_cleanroom.md
+
+sequenceDiagram
+    autonumber
+    participant Host as AXI Master
+    participant AXI as hbm4_ctrl_axi4_slave
+    participant FSM as bank_fsm + scheduler
+    participant DFI as dfi_bridge
+    participant PHY as phy_shim (missing)
+    participant DRAM as HBM4 stack
+
+    Host->>AXI: AR (addr, len=0)
+    Note over AXI: AXI_AR_accept
+    AXI->>FSM: CORE_REQ_issue (bank,row,col,rd)
+    FSM->>DFI: ACT_fire
+    DFI->>DRAM: dfi ACT (row addr)
+    Note over FSM,DRAM: RCD_done after tRCDRD [SEE-SPEC]
+    FSM->>DFI: CAS_fire (RD)
+    DFI->>DRAM: dfi READ (col addr)
+    Note over DRAM: RL nCK after CAS [SEE-SPEC]
+    DRAM-->>PHY: RDDATA_first_beat (BL=8)
+    PHY-->>DFI: dfi_rddata_valid
+  Note over AXI: RTL stub: rdata on CAS_fire same cycle
+    DFI-->>AXI: (no wire today)
+    AXI-->>Host: R beats (rlast)
+    opt explicit close-page
+        Note over FSM: RTP_ok after RD [SEE-SPEC]
+        FSM->>DFI: PRE_fire
+        Note over FSM: RP_done after tRP [SEE-SPEC]
+    end

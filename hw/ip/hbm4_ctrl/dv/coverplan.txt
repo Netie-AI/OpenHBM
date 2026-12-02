@@ -1,0 +1,5 @@
+# Required functional coverage bins for agent-eval func_cov scoring.
+# Format: coverpoint.bin (must appear with hits>0 in coverage.xml)
+axi.bready_backpressure
+multichan.independent_rw
+multichan.refresh_all

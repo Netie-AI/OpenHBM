@@ -1,2 +1,2 @@
 <?xml version='1.0' encoding='utf-8'?>
-<coverage><coverpoint name="adv"><bin name="hammer_start" hits="1" /><bin name="defense_trigger" hits="1" /><bin name="replay_entry" hits="1" /><bin name="trace_replay_done" hits="1" /></coverpoint></coverage>
+<coverage><coverpoint name="policy"><bin name="tick_refills" hits="1" /></coverpoint><coverpoint name="prac"><bin name="pending_rise" hits="1" /></coverpoint><coverpoint name="handshake"><bin name="ack_clears" hits="1" /></coverpoint><coverpoint name="defer"><bin name="credit_exhaust" hits="1" /><bin name="overflow_seen" hits="1" /></coverpoint><coverpoint name="credit"><bin name="release_with_tick_pulse" hits="1" /></coverpoint><coverpoint name="drfm"><bin name="decay_via_tick" hits="1" /></coverpoint></coverage>

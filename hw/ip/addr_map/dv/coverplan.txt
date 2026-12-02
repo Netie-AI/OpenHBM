@@ -1,0 +1,4 @@
+# Required functional coverage bins for agent-eval func_cov scoring.
+mode.default_passthrough
+region.commit_bank_interleaved
+handshake.backpressure

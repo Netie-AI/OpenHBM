@@ -2,35 +2,46 @@
 
 > The RISC-V of memory and AI accelerators.
 
-An open-source, JEDEC JESD270-4A-compliant HBM4 memory subsystem (controller +
-PHY-shim + DFT + RAS + security wrapper) tightly coupled to an open RISC-V-native
-LPU accelerator. Apache-2.0 RTL, CERN-OHL-W-2.0 analog/GDSII, trademark-controlled
-compatibility certification.
+An open-source HBM4 memory-subsystem **scaffold** aimed at eventual JEDEC
+JESD270-4A compliance (controller + PHY-shim + DFT + RAS), tightly coupled to
+an open RISC-V-native LPU accelerator. Apache-2.0 RTL, CERN-OHL-W-2.0
+analog/GDSII target, trademark-controlled compatibility certification planned.
+**Not JEDEC-certified and not a complete 32x2 controller yet.**
 
 ## Status
 
-**OpenHBM v0.2.0 (2026-05-26)** — `hbm4_ctrl` complete: 50 cocotb tests, 14 RTL
-sources, SymbiYosys BMC formal, agent-eval **100/100**. See
-[CHANGELOG.md](CHANGELOG.md) and [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md).
+**Start here (timing + honesty):** [`docs/spec/README.md`](docs/spec/README.md) -- under-10-minute path to clean-room timing, arrival order, and the compliance-claim ban.
 
-**Phase 0 (months 0-3)** — founder ramp and public commitment. Repository skeleton,
-toolchain pinning, and Track-A/B/C bootstrap landing. See [Plan.md](Plan.md) for the
-36-month strategic plan and
-[`.cursor/plans/openhbm4_automation_and_pipeline_bootstrap_*.plan.md`](.cursor/plans/)
-for the current execution plan.
+**OpenHBM v0.2.x** -- five leaf IPs / 20 modules under `hw/ip/*/rtl/`
+(`hbm4_ctrl`, `refresh_mgr`, `ecc`, `addr_map`, `hbm4_phy_shim`) with leaf
+cocotb suites, SymbiYosys BMC on small invariants, and an agent-eval harness.
+Cross-IP controller-path wiring lives under
+[`hw/subsystems/hbm4_ctrl_path/`](hw/subsystems/hbm4_ctrl_path/) (H07 leafs
+wired). **Phase-1 E2E simulation path proven** (named
+[`coverplan_e2e.txt`](hw/subsystems/hbm4_ctrl_path/dv/coverplan_e2e.txt),
+directed sc20..sc23, recipe `make e2e-phase1`; prefer Docker
+`openhbm-sim:local` -- DPI may residual-skip on bare Windows). Still **not**
+JEDEC-certified and **not** JESD270-4A compliant. See
+[CHANGELOG.md](CHANGELOG.md).
+
+**Phase 0 / early Phase 1** -- repository skeleton, toolchain pinning, and leaf
+IP bootstrap. See [Plan.md](Plan.md) for the 36-month strategic plan. Clean-room
+timing placeholders live in [`docs/spec/hbm4_timing.adoc`](docs/spec/hbm4_timing.adoc)
+(`[SEE-SPEC]` / CSR-programmable; do not treat burned RTL constants as
+JESD270-4A parametric truth). Blueprint / PRD pointer:
+[`docs/prd/PRD-001.md`](docs/prd/PRD-001.md).
 
 ## What this is
 
-A simulation-first, verification-grade HBM4 controller + 16-tile RISC-V LPU
-reference design that:
+A simulation-first HBM4 controller **prototype** plus supporting leaf IP that:
 
-- Conforms to JEDEC JESD270-4A (32 channels x 2 pseudo-channels x 2048-bit DFI)
-- Runs end-to-end on a laptop via Verilator + cocotb + a clean-room HBM4 BFM
-  (`hw/vip/dramsim4/`, fork of DRAMsim3)
-- Synthesises through OpenROAD (and iEDA as second source) on SkyWater 130,
-  IHP SG13G2, and ASAP7 7nm FinFET predictive PDK
-- Emulates on Alveo U55C / U280 via the AMD HACC cluster
-- Ships with an AI-agent training pipeline (`tools/agent_eval/`) that turns
+- Targets JEDEC JESD270-4A geometry (32 channels x 2 pseudo-channels x 2048-bit)
+  as the end-state; current `hbm4_ctrl` is parameterizable multi-channel AXI +
+  bank FSM + DFI bridge (not full dual-command / dual-PC / init-MRS yet)
+- Runs leaf-IP regression on Verilator + cocotb; HBM4 BFM (`hw/vip/dramsim4/`)
+  is still a scaffold, not a full DRAMsim3 fork
+- Aims to synthesise through OpenROAD (and iEDA as second source) on open PDKs
+- Ships an AI-agent training pipeline (`tools/agent_eval/`) that turns
   agent-authored RTL into a numeric CI gate (lint -> sim -> coverage -> formal
   -> mutation -> score)
 
@@ -42,41 +53,23 @@ netie-open-hbm/
   flake.nix .devcontainer/
   .github/workflows/         # CI: lint, sim, formal, fpga, asic, agent-eval, chiplet
   docs/                      # spec, arch, rfcs, agent-prompts, legal, grants
-  hw/ip/                     # leaf IP blocks
-    addr_map/                # LIGHTHOUSE: programmable XOR address mapping
-    hbm4_ctrl/               # HBM4 controller (LiteDRAM-fork structure)
-    hbm4_phy_shim/           # DFI-compatible PHY boundary
-    ecc/                     # SEC-DED Hsiao + Reed-Solomon chipkill
-    refresh_mgr/             # DRFM + PRAC counters
-    cdc/                     # clock-domain-crossing primitives
-    mbist_wrapper/           # IEEE 1500 + IJTAG 1687 wrapper
-    accel_core/              # 16-tile RedMulE-style LPU
-    prim_generic/            # technology-agnostic primitives
-  hw/subsystems/             # mem_ss, compute_ss, io_ss
-  hw/top/                    # chiplet, monolithic, tt_sky_tile, tt_ihp_tile
+  hw/ip/                     # five leaf IPs (present today)
+    addr_map/                # programmable XOR address mapping
+    hbm4_ctrl/               # HBM4 controller skeleton (AXI + bank FSM + DFI)
+    ecc/                     # Reed-Solomon chipkill-style link ECC
+    refresh_mgr/             # DRFM + PRAC counters (not yet wired into ctrl)
+    hbm4_phy_shim/           # DFI <-> DRAMsim4 BFM/DPI shim (H06)
+  hw/subsystems/             # integration homes (H07 wired; H08 E2E naming)
+    hbm4_ctrl_path/          # addr_map/ecc/refresh_mgr wired; coverplan_e2e (H08-01)
+  # Planned / not yet in tree: cdc, mbist_wrapper, accel_core, prim_generic
   hw/vendor/                 # vendored deps (via util/vendor.py)
-  hw/vip/                    # dramsim4, axi_vip, dfi_vip
-  hw/formal/                 # cross-module SVA library
-  fpga/                      # alveo_u55c, alveo_u280, vck5000
-  syn/                       # yosys, dc
-  pd/                        # ORFS / Innovus / SiliconCompiler flows
-    sc_flows/                # python flows: sky130, ihp130, asap7, freepdk45, ieda_sky130
-    cells/                   # xschem, ngspice, magic, klayout custom-cell pipeline
-    chiplet/ipl3d/           # iPL-3D die-to-die placement
-  pkg/openems/               # organic-substrate flip-chip 3D EM screening
-  sw/                        # tvm_backend, drivers, firmware, benchmarks
-  sim/                       # cocotb runners, traces (vLLM, FlashAttn-3, SGLang)
+  hw/vip/                    # dramsim4 scaffold, axi/dfi VIP stubs
   tools/agent_eval/          # AI-agent RTL evaluation harness
-  arxiv_package/             # frozen v0.2 snapshot for paper submission (not canonical RTL)
   util/                      # vendor.py, reggen, testplanner, dvsim
-  ci/                        # reusable workflow fragments
-  scripts/                   # operational scripts
-  third_party/               # external sources not vendored as dependencies
 ```
 
-**Canonical RTL** lives under `hw/ip/`. The `arxiv_package/` tree is a frozen
-snapshot for the v0.2 preprint — do not edit it for product development; sync
-from `hw/ip/` when preparing a new paper drop.
+**Canonical RTL** lives under `hw/ip/`. The `arxiv_package/` tree (if present) is a
+frozen snapshot for preprint drops â€” do not edit it for product development.
 
 ## Pinned toolchain
 
@@ -107,11 +100,52 @@ make agent-eval PROMPT=docs/agent-prompts/addr_map.md  # gate threshold 80/100
 See [`docs/getting_started.md`](docs/getting_started.md) and the per-IP `doc/`
 directories.
 
+Phase-1 E2E simulation path proven (H08-01..03): coverplan
+[`hw/subsystems/hbm4_ctrl_path/dv/coverplan_e2e.txt`](hw/subsystems/hbm4_ctrl_path/dv/coverplan_e2e.txt);
+directed `_scNN_` in
+[`test_sc20_ctrl_path_e2e.py`](hw/subsystems/hbm4_ctrl_path/dv/tests/test_sc20_ctrl_path_e2e.py);
+recipe `make e2e-phase1` or
+`docker run --rm -v "$PWD":/work -w /work openhbm-sim:local make e2e-phase1`.
+DPI may honest-skip on bare Windows (Docker residual honesty). Second AXI
++ QoS attach (H09: LPU Port-1 / F8 anti overwrite-queue) lands under
+`python util/lint/check_lpu_axi_qos_ready.py`. Minimal LPU mesh that
+exercises Port-1 (H10: N>=2 stub tiles) lands under
+`python util/lint/check_lpu_mesh_mvp_ready.py` — that is **not**
+production RedMulE / 16-tile fabric, still **not** JEDEC-certified, and
+does **not** claim full JESD270-4A compliance. Wave-6 open-PDK PPA reports / OpenROAD + iEDA second-source honesty
+lives at [`docs/pd/pd_signoff_honesty.md`](docs/pd/pd_signoff_honesty.md)
+and Mode B `python util/lint/check_pd_signoff_ready.py` — that is
+**not** tapeout ready, **not** shuttle signed off from sky130 alone,
+still **not** JEDEC-certified, and does **not** claim full JESD270-4A
+compliance.
+
+### Windows devcontainer note
+
+The devcontainer mounts a host-side cache for the OSS CAD Suite tarball
+(`.devcontainer/devcontainer.json` -> `mounts`) so it isn't re-downloaded on
+every rebuild. The mount source is `${localEnv:HOME}/.cache/oss-cad-suite`.
+
+On Windows you must set `HOME` before opening the devcontainer (PowerShell does
+not set it by default). If `HOME` is unset, Docker may fail with
+`bind source path does not exist: /.cache/oss-cad-suite`.
+
+Set `HOME` in your session or PowerShell profile before **Reopen in Container**:
+
+```powershell
+if (-not $env:HOME) { $env:HOME = $env:USERPROFILE }
+```
+
+After `HOME` is set, create the cache directory once before first opening the
+devcontainer:
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:HOME\.cache\oss-cad-suite"
+```
+
 ## License
 
 - RTL: Apache-2.0 (this file's [LICENSE](LICENSE))
-- Analog / mixed-signal PHY / GDSII: CERN-OHL-W-2.0 (forthcoming, see
-  `hw/ip/hbm4_phy_shim/LICENSE`)
+- Analog / mixed-signal PHY / GDSII: CERN-OHL-W-2.0 (forthcoming with phy_shim)
 - Documentation: CC-BY-4.0
 - Trademark: "Netie Open HBM Compatible(TM)" -- compatibility certification mark,
   managed per [`docs/legal/trademark_policy.md`](docs/legal/trademark_policy.md)
@@ -124,7 +158,7 @@ silicon-bound RTL freeze; see [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md).
 
 ```bibtex
 @misc{netie_open_hbm_2026,
-  title  = {Netie Open HBM: an open, JEDEC-compliant HBM4 controller and RISC-V-native LPU},
+  title  = {Netie Open HBM: a simulation-first HBM4 controller scaffold (not JEDEC-certified) and RISC-V-native LPU},
   author = {{The Netie Open HBM Authors}},
   year   = {2026},
   howpublished = {\url{https://github.com/netie-open-hbm/netie-open-hbm}},
