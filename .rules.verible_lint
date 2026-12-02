@@ -1,42 +1,120 @@
-# Verible lint rules for Netie Open HBM
-# Rules deliberately enabled to enforce CLAUDE.md style.
-# See: https://chipsalliance.github.io/verible/lint.html
+# Netie Open HBM -- Verible lint policy (CLAUDE.md-aligned)
+# CI pin: Verible v0.0-4071-g8d9f2c97 (.github/workflows/lint.yml)
+# Docs: https://chipsalliance.github.io/verible/verilog_lint.html
+#
+# Syntax: +enable  -disable  name=key:value;...
+# NEVER use package-filename-suffix (not a real rule; breaks OSS-CAD / older Verible).
+# NEVER use forbidden-anonymous-enums or forbidden-symbols (not in v0.0-4071 rule set).
+#
+# Config overlays the Verible "default" ruleset; lines here override defaults only.
+# CI: verible-verilog-lint --rules_config .rules.verible_lint <files>
 
-# Naming
+# ---------------------------------------------------------------------------
+# 1. File / module naming (CLAUDE.md s2)
+#    One module per file; snake_case; module name = file stem; *_pkg.sv packages
+# ---------------------------------------------------------------------------
 +module-filename
 +package-filename
++one-module-per-file
 +enum-name-style
 +parameter-name-style
++parameter-type-name-style
 +typedef-enums
 +typedef-structs-unions
++struct-union-name-style
++signal-name-style
++macro-name-style
++generate-label
++generate-label-prefix
++mismatched-labels
 
-# Style
+# ---------------------------------------------------------------------------
+# 2. Whitespace / formatting
+# ---------------------------------------------------------------------------
 +line-length=length:100
 +no-tabs
 +no-trailing-spaces
 +posix-eof
-+v2001-generate-begin
++forbid-line-continuations
++forbid-consecutive-null-statements
++suspicious-semicolon
++suggest-parentheses
++numeric-format-string-style
 
-# Always-block discipline (CLAUDE.md s1.2)
+# ---------------------------------------------------------------------------
+# 3. always_* discipline (CLAUDE.md s1.1 / s1.2)
+#    always_comb for combinational; always_ff for sequential.
+#    Blocking (=) only in always_comb; non-blocking (<=) on flops in always_ff.
+#    waive_for_locals:true avoids false positives on automatic scratch in always_ff.
+# ---------------------------------------------------------------------------
 +always-comb
 +always-comb-blocking
--always-ff-non-blocking
++always-ff-non-blocking=catch_modifying_assignments:false;waive_for_locals:true
 
-# Hazardous constructs banned in CLAUDE.md s1.2
--disable-statement
+# ---------------------------------------------------------------------------
+# 4. Banned / hazardous constructs (CLAUDE.md s1.2)
+#    Verible mapping (no dedicated rule for wire/reg/casex/force/class/event):
+#    - defparam          -> forbid-defparam
+#    - disable fork      -> disable-statement (+disable-statement)
+#    - bare case         -> case-missing-default (requires default unless unique)
+#    - $random/$urandom  -> invalid-system-task-function ($random; not $urandom*)
+#    - legacy generate   -> legacy-generate-region, legacy-genvar-declaration
+#    - generate labels   -> generate-label, generate-label-prefix (g_/gen_)
+#    - floating begin    -> module-begin-block
+# ---------------------------------------------------------------------------
 +forbid-defparam
-
-# Reset / clock discipline
--explicit-begin
-+explicit-parameter-storage-type
-+explicit-task-lifetime
-+explicit-function-lifetime
-
-# Structural
--endif-comment
++disable-statement
++case-missing-default
++legacy-generate-region
++legacy-genvar-declaration
++v2001-generate-begin
++invalid-system-task-function
++plusarg-assignment
 +module-begin-block
-+struct-union-name-style
-+suggest-parentheses
++forbidden-macro
++void-cast
+
+# ---------------------------------------------------------------------------
+# 5. Instantiations (named ports/parameters when >1)
+# ---------------------------------------------------------------------------
++module-parameter
++module-port
+
+# ---------------------------------------------------------------------------
+# 6. Types / literals / dimensions
+# ---------------------------------------------------------------------------
++explicit-parameter-storage-type
++explicit-function-lifetime
++explicit-task-lifetime
++explicit-function-task-parameter-type
++proper-parameter-declaration=package_allow_parameter:false;package_allow_localparam:true
 +truncated-numeric-literal
 +undersized-binary-literal
++packed-dimensions-range-ordering
++forbid-negative-array-dim
++positive-meaning-parameter-name
+
+# ---------------------------------------------------------------------------
+# 7. Explicitly disabled (noise or fights house style / allowed CLAUDE.md patterns)
+# ---------------------------------------------------------------------------
+# explicit-begin: too noisy on single-statement if/for; CLAUDE does not require it
+-explicit-begin
+# endif-comment: optional hygiene; not required by CLAUDE.md
+-endif-comment
+# unpacked-dimensions-range-ordering: fights table/array idioms (addr_map, ecc)
 -unpacked-dimensions-range-ordering
+# banned-declared-name-patterns: fixed Xilinx-ish ban list; no config in v0.0-4071
+-banned-declared-name-patterns
+# instance-shadowing: false positives on block-local typedefs and generate labels
+-instance-shadowing
+# uvm-* / create-object: TB-only noise when RTL tree is scanned
+-uvm-macro-semicolon
+-create-object-name-match
+# dff-name-style / port-name-suffix / interface-name-style: leaf IP uses _i/_o/_ni
+-dff-name-style
+-port-name-suffix
+-interface-name-style
+# constraint-name-style: pyvsc lives in Python, not SV constraints in RTL
+-constraint-name-style
+# macro-string-concatenation: rare in RTL; noisy on some macro idioms
+-macro-string-concatenation

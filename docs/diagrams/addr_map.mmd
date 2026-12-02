@@ -1,0 +1,24 @@
+%% addr_map leaf: region table + XOR map + 1-cycle outreg
+%% Ref: hw/ip/addr_map/doc/addr_map.md
+
+flowchart LR
+  subgraph cfg["APB / CSR path"]
+    regtop["addr_map_reg_top<br/>(reggen placeholder)"]
+  end
+
+  subgraph live["Combinational map"]
+    rtab["addr_map_region_table<br/>shadow + LIVE regions"]
+    xor["addr_map_xor<br/>combinational"]
+  end
+
+  subgraph out["Registered response"]
+    outreg["1-cycle outreg"]
+  end
+
+  sa["req_sa_i / req_op_i"] --> rtab
+  rtab -->|"region_t"| xor
+  xor -->|"pa_t + hit"| outreg
+  outreg --> rsp["rsp_pa_o / rsp_op_o / rsp_region_hit_o"]
+
+  regtop -->|"cfg_we / cfg_idx / cfg_wdata / cfg_commit"| rtab
+  regtop -->|"cfg_default_mode"| rtab

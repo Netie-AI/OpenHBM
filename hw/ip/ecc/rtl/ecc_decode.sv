@@ -45,6 +45,9 @@ module ecc_decode (
   endfunction : cw_synd_after_flip
 
   always_comb begin
+    t1 = 8'h0;
+    t2 = 8'h0;
+    cand_d = data_i;
     cw_syndromes(data_i, ecc_i, s1, s2);
     syndrome_o = {s2, s1};
     n_sol = 14'd0;

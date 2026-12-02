@@ -1,0 +1,10 @@
+# Required functional coverage bins for agent-eval func_cov scoring.
+policy.tick_refills
+prac.pending_rise
+handshake.ack_clears
+defer.credit_exhaust
+defer.overflow_seen
+credit.release_with_tick_pulse
+drfm.decay_via_tick
+crt.completed_1000
+crt.pyvsc_dut_lockstep

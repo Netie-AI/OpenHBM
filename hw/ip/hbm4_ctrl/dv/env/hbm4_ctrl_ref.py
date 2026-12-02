@@ -40,15 +40,12 @@ class Hbm4CtrlRef:
         rw = [c for c, _, _ in self.seen_cmds if c in (Cmd.RD, Cmd.WR)]
         if not rw:
             return
-        if any(c == Cmd.ACT for c, _, _ in self.seen_cmds):
-            acts = [i for i, (c, _, _) in enumerate(self.seen_cmds) if c == Cmd.ACT]
-            first_rw = next(
-                i for i, (c, _, _) in enumerate(self.seen_cmds) if c in (Cmd.RD, Cmd.WR)
-            )
-            assert acts[0] < first_rw, "RD/WR before ACT"
-            return
-        # ACT may be absorbed same-cycle with the scheduler accept handshake (v0.1 visibility).
-        assert rw[0] in (Cmd.RD, Cmd.WR)
+        acts = [i for i, (c, _, _) in enumerate(self.seen_cmds) if c == Cmd.ACT]
+        assert acts, "RD/WR observed without any ACT in command stream"
+        first_rw = next(
+            i for i, (c, _, _) in enumerate(self.seen_cmds) if c in (Cmd.RD, Cmd.WR)
+        )
+        assert acts[0] < first_rw, "RD/WR before ACT"
 
     def assert_pre_before_second_act(self, row_a: int, row_b: int) -> None:
         acts = [(i, r) for i, (c, _, r) in enumerate(self.seen_cmds) if c == Cmd.ACT]

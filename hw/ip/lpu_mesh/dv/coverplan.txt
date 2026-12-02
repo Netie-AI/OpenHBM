@@ -1,0 +1,23 @@
+# Copyright 2026 The Netie Open HBM Authors
+# SPDX-License-Identifier: Apache-2.0
+#
+# H10 LPU mesh MVP coverplan (TICKET-H10-04 / EPIC-H10).
+#
+# Named bins that require mesh->Port-1 traffic via lpu_mesh_top
+# (stub tile soft cmd -> edge mux -> Port-1 AXI master bundle).
+#
+# Do NOT treat hw/ip/hbm4_ctrl/dv/coverplan_qos.txt (qos.sc42..sc45) as
+# mesh proof -- those bins are TB/model Port-1 QoS (H09), not mesh.
+# Do NOT claim RedMulE / 16-tile TileLink-C / JESD270-4A compliance.
+#
+# Prefer Docker openhbm-sim:local for full Verilator cocotb when available.
+# Bare Windows: directed pytest in tests/test_lpu_mesh.py (structural +
+# mesh-edge model) is the honest residual -- still fails if this file or
+# scNN tests are missing.
+#
+# Scenario IDs <-> tests:
+#   sc50 <-> test_sc50_two_tile_elaborate
+#   sc51 <-> test_sc51_tile_drives_port1
+#
+mesh.sc50_two_tile_elaborate
+mesh.sc51_tile_drives_port1

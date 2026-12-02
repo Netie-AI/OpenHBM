@@ -1,0 +1,19 @@
+%% Clean-room skeleton: row miss -> PRE -> ACT new row
+
+sequenceDiagram
+    autonumber
+    participant AXI as axi4_slave
+    participant FSM as bank_fsm (bank N)
+    participant DFI as dfi_bridge
+
+    Note over FSM: bank ACTIVE, open_row=A
+    AXI->>FSM: CORE_REQ row=B (conflict)
+    Note over FSM: latch row B, wait RAS_ok
+    FSM->>DFI: PRE_fire
+    DFI->>DFI: dfi PRE (same bank)
+    Note over FSM: RP_done after tRP [SEE-SPEC]
+    Note over FSM: RC_ok, tRRD/tFAW windows [SEE-SPEC]
+    FSM->>DFI: ACT_fire row=B
+    Note over FSM: RCD_done [SEE-SPEC]
+    FSM->>DFI: CAS_fire (RD or WR)
+    Note over FSM: pending rd/wr from step 2 now completes

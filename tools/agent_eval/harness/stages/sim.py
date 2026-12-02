@@ -95,8 +95,63 @@ def stage_sim(ctx: StageContext, simulator: str = "verilator") -> StageResult:
     )
 
 
+def _coverplan_required_bins(coverplan: Path) -> set[str]:
+    return {
+        ln.strip()
+        for ln in coverplan.read_text(encoding="utf-8").splitlines()
+        if ln.strip() and not ln.strip().startswith("#")
+    }
+
+
+# H03-02 false-green gate choice:
+# - Empty coverplan -> func_cov hard_fail (score 0).
+# - Vacuous assert True/1 in dv/tests -> separate dv_hygiene stage (weight 0,
+#   hard_fail only) so the check runs without Verilator/sim_pass coupling.
+_VACUOUS_ASSERT_RE = re.compile(r"^\s*assert\s+(?:True|1)\b")
+
+
+def stage_dv_hygiene(ctx: StageContext) -> StageResult:
+    """Scan dv/tests for vacuous ``assert True`` / ``assert 1`` false-greens."""
+    tests_dir = ctx.ip_dir / "dv" / "tests"
+    if not tests_dir.is_dir():
+        return StageResult("dv_hygiene", 1.0, "no dv/tests")
+
+    hits: list[str] = []
+    for py in sorted(tests_dir.rglob("*.py")):
+        text = py.read_text(encoding="utf-8")
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            code = line.split("#", 1)[0]
+            if _VACUOUS_ASSERT_RE.search(code):
+                rel = py.relative_to(ctx.ip_dir)
+                hits.append(f"{rel}:{lineno}")
+    if hits:
+        shown = ", ".join(hits[:5])
+        extra = f" (+{len(hits) - 5} more)" if len(hits) > 5 else ""
+        return StageResult(
+            "dv_hygiene",
+            0.0,
+            f"vacuous assert True/1 in {shown}{extra}",
+            hard_fail=True,
+        )
+    return StageResult("dv_hygiene", 1.0, "no vacuous asserts in dv/tests")
+
+
 def stage_func_cov(ctx: StageContext) -> StageResult:
-    """Read the cocotb-coverage XML if present and convert to a fraction."""
+    """Read the cocotb-coverage XML if present and convert to a fraction.
+
+    Self-emitted coverage that only lists already-hit bins scores ~1.0 by
+    construction. Gate on a minimum bin count and an optional coverplan of
+    required bin names (dv/coverplan.txt, one `coverpoint.bin` per line).
+    """
+    # Missing coverplan.txt stays a soft penalty (sparse/self-score caps below).
+    coverplan = ctx.ip_dir / "dv" / "coverplan.txt"
+    if coverplan.exists():
+        required_early = _coverplan_required_bins(coverplan)
+        if not required_early:
+            return StageResult(
+                "func_cov", 0.0, "empty coverplan.txt", hard_fail=True
+            )
+
     cov_file = ctx.ip_dir / "dv" / "coverage.xml"
     if not cov_file.exists():
         cov_file = ctx.work / "coverage.xml"
@@ -107,13 +162,49 @@ def stage_func_cov(ctx: StageContext) -> StageResult:
     root = tree.getroot()
     total_pts = 0
     hit_pts = 0
+    hit_names: set[str] = set()
     for cp in root.iter("coverpoint"):
+        cp_name = cp.get("name", "")
         for bin_ in cp.iter("bin"):
             total_pts += 1
-            if int(bin_.get("hits", "0")) > 0:
+            bname = bin_.get("name", "")
+            hits = int(bin_.get("hits", "0"))
+            if hits > 0:
                 hit_pts += 1
+                hit_names.add(f"{cp_name}.{bname}")
     if total_pts == 0:
         return StageResult("func_cov", 0.0, "no coverpoints declared")
+
+    if coverplan.exists():
+        required = _coverplan_required_bins(coverplan)
+        matched = len(required & hit_names)
+        fraction = matched / len(required)
+        return StageResult(
+            "func_cov",
+            fraction,
+            f"coverplan {matched}/{len(required)} required bins "
+            f"(xml {hit_pts}/{total_pts} self-reported)",
+        )
+
+    # No coverplan: penalize sparse self-touch XML (typical false-green).
+    min_bins = 8
+    if total_pts < min_bins:
+        fraction = hit_pts / min_bins
+        return StageResult(
+            "func_cov",
+            fraction,
+            f"sparse coverage.xml {total_pts}<{min_bins} bins "
+            f"({hit_pts} hit); add dv/coverplan.txt",
+        )
+    if hit_pts == total_pts:
+        # All listed bins hit with no declared plan -> suspicious self-score.
+        fraction = min(1.0, hit_pts / (total_pts + min_bins))
+        return StageResult(
+            "func_cov",
+            fraction,
+            f"{hit_pts}/{total_pts} bins hit but no coverplan "
+            f"(capped to {fraction * 100:.1f}%)",
+        )
     fraction = hit_pts / total_pts
     return StageResult(
         "func_cov", fraction, f"{hit_pts}/{total_pts} bins hit ({fraction * 100:.1f}%)"

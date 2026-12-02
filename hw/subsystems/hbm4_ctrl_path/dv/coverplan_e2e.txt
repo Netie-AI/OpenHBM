@@ -1,0 +1,32 @@
+# Copyright 2026 The Netie Open HBM Authors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Phase-1 E2E coverplan (TICKET-H08-01 / H08-02 / EPIC-H08).
+#
+# Canonical named coverplan for the composed path:
+#   hbm4_ctrl_path (wired addr_map + ecc + refresh_mgr)
+#   + hbm4_phy_shim
+#   + DRAMsim4 DPI (hw/vip/dramsim4)
+#
+# Status: H08-01 coverplan + stranger recipe LANDED.
+#         H08-02 directed _scNN_ scenarios LANDED in
+#         dv/tests/test_sc20_ctrl_path_e2e.py (sc20..sc23).
+#         DPI bins may pytest.skip with H08-02 residual when
+#         libdramsim4_dpi is unloadable (prefer Docker openhbm-sim:local).
+#         Do NOT claim JEDEC / JESD270-4A compliance (H08-04).
+#         Traceback: hw/subsystems/hbm4_ctrl_path/README.md
+#         (Scenario traceback; checked by check_coverplan_traceback.py).
+#
+# H07 cross-IP anti-stub bins stay in coverplan.txt (ctrl_path_cross.*).
+# This file is the Phase-1 E2E surface only.
+#
+# Scenario IDs <-> tests:
+#   sc01 <-> test_sc20_e2e_wired_leafs_present
+#   sc02 <-> test_sc21_e2e_phy_shim_dfi_bind
+#   sc03 <-> test_sc22_e2e_dramsim4_dpi_act_rd
+#   sc04 <-> test_sc23_e2e_composed_ctrl_path_shim_dramsim4
+#
+ctrl_path_e2e.sc01_wired_leafs_present
+ctrl_path_e2e.sc02_phy_shim_dfi_bind
+ctrl_path_e2e.sc03_dramsim4_dpi_act_rd
+ctrl_path_e2e.sc04_composed_ctrl_path_shim_dramsim4

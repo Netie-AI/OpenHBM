@@ -12,7 +12,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Literal
 
-StageId = Literal["lint", "elab", "sim_pass", "func_cov", "formal", "mutation"]
+StageId = Literal[
+    "lint", "elab", "sim_pass", "func_cov", "formal", "mutation", "dv_hygiene"
+]
 
 
 @dataclass(frozen=True)
@@ -23,9 +25,19 @@ class Weights:
     func_cov: float = 20.0
     formal: float = 20.0
     mutation: float = 15.0
+    # Weight 0: hard-fail gate only (assert True / empty-coverplan hygiene).
+    dv_hygiene: float = 0.0
 
     def total(self) -> float:
-        return self.lint + self.elab + self.sim_pass + self.func_cov + self.formal + self.mutation
+        return (
+            self.lint
+            + self.elab
+            + self.sim_pass
+            + self.func_cov
+            + self.formal
+            + self.mutation
+            + self.dv_hygiene
+        )
 
 
 @dataclass
@@ -60,6 +72,7 @@ class IpScoring:
             "func_cov": w.func_cov,
             "formal": w.formal,
             "mutation": w.mutation,
+            "dv_hygiene": w.dv_hygiene,
         }
         # Normalise so a sparse staged report still maps to 0..100 cleanly.
         used = sum(weight_for[s.stage] for s in self.stages)
@@ -95,6 +108,10 @@ PER_IP_WEIGHTS: dict[str, Weights] = {
     "addr_map": Weights(lint=10, elab=10, sim_pass=20, func_cov=20, formal=25, mutation=15),
     "ecc": Weights(lint=10, elab=10, sim_pass=20, func_cov=15, formal=30, mutation=15),
     "refresh_mgr": Weights(lint=10, elab=10, sim_pass=20, func_cov=20, formal=25, mutation=15),
+    # H06 small leaf: same shape as addr_map / refresh_mgr (YAGNI).
+    "hbm4_phy_shim": Weights(
+        lint=10, elab=10, sim_pass=20, func_cov=20, formal=25, mutation=15
+    ),
 }
 
 

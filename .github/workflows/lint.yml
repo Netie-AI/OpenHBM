@@ -47,6 +47,25 @@ jobs:
           fi
           verible-verilog-lint --rules_config .rules.verible_lint "${files[@]}"
 
+  docs-lint:
+    name: docs compliance + timing freeze
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      # Full Mode B doc gates (H01..H10) live under `make lint-docs`, including
+      # `util/lint/check_e2e_phase1_ready.py`,
+      # `util/lint/check_lpu_axi_qos_ready.py` (H09 dual-AXI + QoS), and
+      # `util/lint/check_lpu_mesh_mvp_ready.py` (H10 mesh MVP). This job
+      # keeps the thin PR surface (timing + compliance). No commercial EDA /
+      # H12 jobs here. No RedMulE / H11 PD claim from lint-docs.
+      - name: Timing freeze surface
+        run: python util/lint/check_timing_freeze.py
+      - name: Compliance claim ban
+        run: python util/lint/check_compliance_claims.py --self-test && python util/lint/check_compliance_claims.py
+
   python-lint:
     name: ruff + mypy
     runs-on: ubuntu-24.04

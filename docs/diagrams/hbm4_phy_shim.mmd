@@ -1,0 +1,11 @@
+%% hbm4_phy_shim leaf: H02 DFI in -> DRAMsim4 DPI/BFM cmd/data out
+%% Adopts hbm4_ctrl_dfi_pkg widths (DFI_ADDR_W / DFI_DATA_W). No JEDEC paste.
+%% Behavioural RTL = H06-02; this diagram is the H06-01 skeleton contract.
+
+flowchart LR
+  ctrl["hbm4_ctrl<br/>dfi_bridge"]
+  shim["hbm4_phy_shim"]
+  bfm["dramsim4 DPI / BFM"]
+
+  ctrl -->|"DFI subset<br/>DFI_ADDR_W / DFI_DATA_W<br/>ras/cas/we + data"| shim
+  shim -->|"cmd / data<br/>H05 DPI vocabulary"| bfm

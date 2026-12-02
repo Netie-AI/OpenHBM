@@ -1,0 +1,25 @@
+﻿# OpenHBM FPV: refresh_safety
+# mode: bmc | engine: smtbmc bitwuzla | sv2v-flat required
+# See docs/formal/SCHEME.md
+# Note: full refresh_mgr elab is heavy; keep timeout high; not hard_fail by name.
+
+[options]
+mode bmc
+depth 4
+timeout 1800
+multiclock off
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+exec -- sh -c "sv2v -DOPENHBM_FPV wrapper.sv abs.sv refresh_mgr_pkg.sv refresh_mgr.sv > refresh_safety_flat.v"
+verilog_defines -D OPENHBM_FPV
+read_verilog refresh_safety_flat.v
+prep -top refresh_mgr_safety_wrapper
+
+[files]
+refresh_mgr_pkg.sv hw/ip/refresh_mgr/rtl/refresh_mgr_pkg.sv
+refresh_mgr.sv hw/ip/refresh_mgr/rtl/refresh_mgr.sv
+abs.sv hw/ip/refresh_mgr/fpv/abs_bank_machine.sv
+wrapper.sv hw/ip/refresh_mgr/fpv/refresh_safety.sv

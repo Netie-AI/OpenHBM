@@ -191,6 +191,38 @@ module hbm4_ctrl_fpv_wrapper;
   logic                  rlast_arr [0:0];
   logic                  rvalid_arr [0:0];
   logic                  rready_arr [0:0];
+  // Port-1 LPU idle tie-offs (H09-02 surface; FPV stimulus stays on Port-0)
+  logic [Aiw-1:0]        lpu_awid_arr [0:0];
+  logic [Aaw-1:0]        lpu_awaddr_arr [0:0];
+  logic [7:0]            lpu_awlen_arr [0:0];
+  logic [2:0]            lpu_awsize_arr [0:0];
+  logic [1:0]            lpu_awburst_arr [0:0];
+  logic [3:0]            lpu_awqos_arr [0:0];
+  logic                  lpu_awvalid_arr [0:0];
+  logic                  lpu_awready_arr [0:0];
+  logic [Adw-1:0]        lpu_wdata_arr [0:0];
+  logic [Adw/8-1:0]      lpu_wstrb_arr [0:0];
+  logic                  lpu_wlast_arr [0:0];
+  logic                  lpu_wvalid_arr [0:0];
+  logic                  lpu_wready_arr [0:0];
+  logic [Aiw-1:0]        lpu_bid_arr [0:0];
+  logic [1:0]            lpu_bresp_arr [0:0];
+  logic                  lpu_bvalid_arr [0:0];
+  logic                  lpu_bready_arr [0:0];
+  logic [Aiw-1:0]        lpu_arid_arr [0:0];
+  logic [Aaw-1:0]        lpu_araddr_arr [0:0];
+  logic [7:0]            lpu_arlen_arr [0:0];
+  logic [2:0]            lpu_arsize_arr [0:0];
+  logic [1:0]            lpu_arburst_arr [0:0];
+  logic [3:0]            lpu_arqos_arr [0:0];
+  logic                  lpu_arvalid_arr [0:0];
+  logic                  lpu_arready_arr [0:0];
+  logic [Aiw-1:0]        lpu_rid_arr [0:0];
+  logic [Adw-1:0]        lpu_rdata_arr [0:0];
+  logic [1:0]            lpu_rresp_arr [0:0];
+  logic                  lpu_rlast_arr [0:0];
+  logic                  lpu_rvalid_arr [0:0];
+  logic                  lpu_rready_arr [0:0];
   logic                  cmd_valid_arr [0:0];
   cmd_e                  cmd_arr [0:0];
   bank_addr_t            cmd_bank_arr [0:0];
@@ -284,6 +316,27 @@ module hbm4_ctrl_fpv_wrapper;
   assign arvalid_arr[0] = arvalid_i;
   assign rready_arr[0]   = rready_i;
   assign drfm_ack_arr[0] = drfm_ack_i;
+  // Port-1 LPU idle (no FPV stimulus on LPU in this wrapper)
+  assign lpu_awid_arr[0]     = '0;
+  assign lpu_awaddr_arr[0]   = '0;
+  assign lpu_awlen_arr[0]    = '0;
+  assign lpu_awsize_arr[0]   = 3'd3;
+  assign lpu_awburst_arr[0]  = BURST_INCR;
+  assign lpu_awqos_arr[0]    = 4'h0;
+  assign lpu_awvalid_arr[0]  = 1'b0;
+  assign lpu_wdata_arr[0]    = '0;
+  assign lpu_wstrb_arr[0]    = '1;
+  assign lpu_wlast_arr[0]    = 1'b0;
+  assign lpu_wvalid_arr[0]   = 1'b0;
+  assign lpu_bready_arr[0]   = 1'b0;
+  assign lpu_arid_arr[0]     = '0;
+  assign lpu_araddr_arr[0]   = '0;
+  assign lpu_arlen_arr[0]    = '0;
+  assign lpu_arsize_arr[0]   = 3'd3;
+  assign lpu_arburst_arr[0]  = BURST_INCR;
+  assign lpu_arqos_arr[0]    = 4'h0;
+  assign lpu_arvalid_arr[0]  = 1'b0;
+  assign lpu_rready_arr[0]   = 1'b0;
   assign pwrdn_req_arr[0] = pwrdn_req_i;
   assign sref_req_arr[0]  = sref_req_i;
   assign exit_req_arr[0]  = exit_req_i;
@@ -381,6 +434,37 @@ module hbm4_ctrl_fpv_wrapper;
       .rlast_o            (rlast_arr),
       .rvalid_o           (rvalid_arr),
       .rready_i           (rready_arr),
+      .lpu_awid_i         (lpu_awid_arr),
+      .lpu_awaddr_i       (lpu_awaddr_arr),
+      .lpu_awlen_i        (lpu_awlen_arr),
+      .lpu_awsize_i       (lpu_awsize_arr),
+      .lpu_awburst_i      (lpu_awburst_arr),
+      .lpu_awqos_i        (lpu_awqos_arr),
+      .lpu_awvalid_i      (lpu_awvalid_arr),
+      .lpu_awready_o      (lpu_awready_arr),
+      .lpu_wdata_i        (lpu_wdata_arr),
+      .lpu_wstrb_i        (lpu_wstrb_arr),
+      .lpu_wlast_i        (lpu_wlast_arr),
+      .lpu_wvalid_i       (lpu_wvalid_arr),
+      .lpu_wready_o       (lpu_wready_arr),
+      .lpu_bid_o          (lpu_bid_arr),
+      .lpu_bresp_o        (lpu_bresp_arr),
+      .lpu_bvalid_o       (lpu_bvalid_arr),
+      .lpu_bready_i       (lpu_bready_arr),
+      .lpu_arid_i         (lpu_arid_arr),
+      .lpu_araddr_i       (lpu_araddr_arr),
+      .lpu_arlen_i        (lpu_arlen_arr),
+      .lpu_arsize_i       (lpu_arsize_arr),
+      .lpu_arburst_i      (lpu_arburst_arr),
+      .lpu_arqos_i        (lpu_arqos_arr),
+      .lpu_arvalid_i      (lpu_arvalid_arr),
+      .lpu_arready_o      (lpu_arready_arr),
+      .lpu_rid_o          (lpu_rid_arr),
+      .lpu_rdata_o        (lpu_rdata_arr),
+      .lpu_rresp_o        (lpu_rresp_arr),
+      .lpu_rlast_o        (lpu_rlast_arr),
+      .lpu_rvalid_o       (lpu_rvalid_arr),
+      .lpu_rready_i       (lpu_rready_arr),
       .cmd_valid_o        (cmd_valid_arr),
       .cmd_o              (cmd_arr),
       .cmd_bank_o         (cmd_bank_arr),

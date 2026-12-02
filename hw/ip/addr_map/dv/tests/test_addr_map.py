@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import random
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import cocotb
@@ -23,6 +24,25 @@ from addr_map_ref import (
     Region,
     map_addr,
 )
+
+COV: dict[str, dict[str, int]] = {}
+
+
+def _touch(cp: str, bn: str) -> None:
+    if cp not in COV:
+        COV[cp] = {}
+    COV[cp].setdefault(bn, 0)
+    COV[cp][bn] += 1
+
+
+def _write_coverage() -> None:
+    root = ET.Element("coverage")
+    for cp_name, bins in COV.items():
+        cp_el = ET.SubElement(root, "coverpoint", name=cp_name)
+        for bn, hits in bins.items():
+            ET.SubElement(cp_el, "bin", name=bn, hits=str(hits))
+    out = Path(__file__).resolve().parents[1] / "coverage.xml"
+    ET.ElementTree(root).write(out, encoding="utf-8", xml_declaration=True)
 
 
 def _pack_pa(pa) -> int:
@@ -95,7 +115,7 @@ async def collect_response(dut):
 
 
 @cocotb.test()
-async def test_default_mode_passthrough(dut) -> None:
+async def test_sc01_default_mode_passthrough(dut) -> None:
     """With the region table empty, every request uses the default mode."""
     cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
     await reset(dut)
@@ -109,6 +129,8 @@ async def test_default_mode_passthrough(dut) -> None:
         assert (ch, pch, bg, ba, row, col) == expect.as_tuple(), (
             f"sa={sa:#018x}: got=({ch},{pch},{bg},{ba},{row},{col}) expected={expect.as_tuple()}"
         )
+    _touch("mode", "default_passthrough")
+    _write_coverage()
 
 
 @cocotb.test()
@@ -131,7 +153,7 @@ async def test_random_default_mode(dut) -> None:
 
 
 @cocotb.test()
-async def test_handshake_backpressure(dut) -> None:
+async def test_sc03_handshake_backpressure(dut) -> None:
     """rsp_valid stays high when downstream isn't ready, and the input
     stalls until the response is consumed."""
     cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
@@ -156,3 +178,89 @@ async def test_handshake_backpressure(dut) -> None:
     await RisingEdge(dut.clk_i)
     await RisingEdge(dut.clk_i)
     assert int(dut.req_ready_o.value) == 1
+    _touch("handshake", "backpressure")
+    _write_coverage()
+
+
+def _pack_region(r: Region) -> int:
+    """Pack Region into addr_map_pkg::region_t bit layout (MSB=valid)."""
+    val = 1 if r.valid else 0
+    val = (val << 40) | (r.base_sa & ((1 << 40) - 1))
+    val = (val << 6) | (r.size_log2 & 0x3F)
+    val = (val << 2) | int(r.mode)
+    val = (val << 32) | (r.xor_poly & 0xFFFFFFFF)
+    return val
+
+
+async def _program_region(dut, idx: int, region: Region) -> None:
+    dut.cfg_idx_i.value = idx & 0xF
+    dut.cfg_wdata_i.value = _pack_region(region)
+    dut.cfg_we_i.value = 1
+    await RisingEdge(dut.clk_i)
+    dut.cfg_we_i.value = 0
+    dut.cfg_commit_i.value = 1
+    await RisingEdge(dut.clk_i)
+    dut.cfg_commit_i.value = 0
+    await RisingEdge(dut.clk_i)
+
+
+@cocotb.test()
+async def test_sc02_region_commit_bank_interleaved(dut) -> None:
+    """Program + commit a live region; mapping must follow region mode, not default."""
+    cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
+    await reset(dut)
+    dut.cfg_default_mode_i.value = int(Mode.CH_STRIPED)
+
+    # base_sa is upper 40 bits of SA; size_log2=20 -> 1 MiB region at SA=0.
+    region = Region(
+        valid=True,
+        base_sa=0,
+        size_log2=20,
+        mode=Mode.BANK_INTERLEAVED,
+        xor_poly=0x5A5A_A5A5,
+    )
+    await _program_region(dut, 0, region)
+
+    sa = 0x0000_0000_0000_5040
+    expect = map_addr(sa, region, Mode.CH_STRIPED)
+    await issue(dut, sa)
+    ch, pch, bg, ba, row, col = await collect_response(dut)
+    assert (ch, pch, bg, ba, row, col) == expect.as_tuple(), (
+        f"region map mismatch got={(ch, pch, bg, ba, row, col)} "
+        f"expected={expect.as_tuple()}"
+    )
+    assert int(dut.rsp_region_hit_o.value) == 1, "programmed region must hit"
+    _touch("region", "commit_bank_interleaved")
+    _write_coverage()
+
+
+@cocotb.test()
+async def test_shadow_not_live_until_commit(dut) -> None:
+    """cfg_we without commit must not change live mapping."""
+    cocotb.start_soon(Clock(dut.clk_i, 10, units="ns").start())
+    await reset(dut)
+    dut.cfg_default_mode_i.value = int(Mode.CH_STRIPED)
+    invalid = Region(valid=False, base_sa=0, size_log2=0, mode=Mode.CH_STRIPED, xor_poly=0)
+
+    sa = 0x0000_0000_0000_1000
+    expect_default = map_addr(sa, invalid, Mode.CH_STRIPED)
+
+    region = Region(
+        valid=True,
+        base_sa=0,
+        size_log2=20,
+        mode=Mode.ROW_STATIONARY,
+        xor_poly=0xCAFE_BABE,
+    )
+    dut.cfg_idx_i.value = 0
+    dut.cfg_wdata_i.value = _pack_region(region)
+    dut.cfg_we_i.value = 1
+    await RisingEdge(dut.clk_i)
+    dut.cfg_we_i.value = 0
+    # No commit — live table still empty.
+    await issue(dut, sa)
+    ch, pch, bg, ba, row, col = await collect_response(dut)
+    assert (ch, pch, bg, ba, row, col) == expect_default.as_tuple(), (
+        "shadow write without commit must not affect live map"
+    )
+    assert int(dut.rsp_region_hit_o.value) == 0

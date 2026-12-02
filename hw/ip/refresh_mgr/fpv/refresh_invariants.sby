@@ -1,0 +1,23 @@
+# OpenHBM FPV: refresh_invariants
+# mode: bmc | engine: smtbmc bitwuzla | sv2v-flat required
+# See docs/formal/SCHEME.md
+
+[options]
+mode bmc
+depth 8
+timeout 300
+multiclock off
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+exec -- sh -c "sv2v -DOPENHBM_FPV wrapper.sv refresh_mgr_pkg.sv refresh_mgr.sv > refresh_invariants_flat.v"
+verilog_defines -D OPENHBM_FPV
+read_verilog refresh_invariants_flat.v
+prep -top refresh_mgr_invariants_wrapper
+
+[files]
+refresh_mgr_pkg.sv hw/ip/refresh_mgr/rtl/refresh_mgr_pkg.sv
+refresh_mgr.sv hw/ip/refresh_mgr/rtl/refresh_mgr.sv
+wrapper.sv hw/ip/refresh_mgr/fpv/refresh_invariants.sv

@@ -50,5 +50,15 @@ Run `make agent-eval IP=<ip>` locally first. The score must be >=80/100. If
 it is below 80, read the harness's `feedback/<ip>/` directory before trying
 again -- previous failed attempts have left structured notes for you.
 
+Verify co-location (EPIC-H03 / `docs/process/TICKET_CONTRACT.md` / `CLAUDE.md`
+s8.4 and s14):
+
+- Ticket acceptance **must** include cocotb **or** formal **or** a
+  non-vacuous doc-check. RTL-only is not closable.
+- Epic exit / PR requires a **named** `hw/ip/<ip>/dv/coverplan.txt` and
+  `make agent-eval` score >=80.
+- Forbidden false-greens: `assert True` / empty coverplan patterns (hard-fail;
+  cite Cortex `2026-08-03_openhbm-jesd-falsegreen.md`).
+
 If you are uncertain whether a construct is allowed, default to "no" and ask
 in the RFC, not in code.

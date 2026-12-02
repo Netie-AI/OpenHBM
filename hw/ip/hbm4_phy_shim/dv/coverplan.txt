@@ -1,0 +1,6 @@
+# Required functional coverage bins for agent-eval func_cov scoring.
+# Traceback: hw/ip/hbm4_phy_shim/doc/hbm4_phy_shim.md (Scenario traceback).
+decode.act
+decode.rd
+decode.pre
+reset.idle_nop

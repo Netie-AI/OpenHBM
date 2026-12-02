@@ -29,34 +29,27 @@ def stage_lint(ctx: StageContext) -> StageResult:
     rules_src = ctx.repo_root / LINT_CONFIG
     rules_path = rules_src
     if rules_src.exists():
-        text = rules_src.read_text(encoding="utf-8")
-        # Older OSS CAD Suite Verible builds reject some rule flags and mis-flag
-        # legitimate next-state scratch in always_ff; strip for harness scoring only.
+        rules_text = rules_src.read_text(encoding="utf-8")
+        # CI pin: Verible v0.0-4071-g8d9f2c97; OSS CAD Suite may ship older builds that
+        # reject unknown rule tokens -- strip only legacy/invalid names for harness scoring.
         skip_substrings = (
             "package-filename-suffix",
             "forbidden-anonymous-enums",
             "forbidden-symbols",
-            "explicit-begin",
-            "explicit-parameter-storage-type",
-            "explicit-task-lifetime",
-            "explicit-function-lifetime",
-            "line-length=",
         )
         filtered_lines: list[str] = []
-        for ln in text.splitlines():
+        stripped_any = False
+        for ln in rules_text.splitlines():
             raw = ln.rstrip("\r")
             if any(s in raw for s in skip_substrings):
-                continue
-            if raw.strip() == "+always-ff-non-blocking":
+                stripped_any = True
                 continue
             filtered_lines.append(raw)
-        # OSS CAD Verible 2023: disable checker that false-positives on `automatic` next-state
-        # scratch inside always_ff; CI may use newer Verible.
-        filtered_lines.append("-always-ff-non-blocking")
-        compat = ctx.work / "verible_lint_rules.compat"
-        compat.parent.mkdir(parents=True, exist_ok=True)
-        compat.write_text("\n".join(filtered_lines) + "\n", encoding="utf-8")
-        rules_path = compat
+        if stripped_any:
+            compat = ctx.work / "verible_lint_rules.compat"
+            compat.parent.mkdir(parents=True, exist_ok=True)
+            compat.write_text("\n".join(filtered_lines) + "\n", encoding="utf-8")
+            rules_path = compat
 
     cmd = [
         "verible-verilog-lint",

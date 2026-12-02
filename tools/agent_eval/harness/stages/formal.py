@@ -2,21 +2,34 @@
 
 from __future__ import annotations
 
+import os
+
 from ..scoring import StageResult
 from .common import StageContext, have, list_sby, run
 
 
 def stage_formal(ctx: StageContext) -> StageResult:
     sbys = list_sby(ctx.ip_dir)
+    # PR / default agent-eval: skip *liveness* (weekly CI sets FORMAL_RUN_LIVENESS=1).
+    run_liveness = os.environ.get("FORMAL_RUN_LIVENESS", "0") == "1"
+    if not run_liveness:
+        sbys = [p for p in sbys if "liveness" not in p.name.lower()]
     if not sbys:
         return StageResult("formal", 0.0, "no .sby files in fpv/")
 
     if not have("sby"):
         return StageResult("formal", 0.0, "sby (SymbiYosys) not on PATH")
 
-    # Hard-fail tag: any .sby that contains the word `bijection` or `liveness`
-    # is treated as load-bearing. Failing one zeros the score.
-    hard_fail_keywords = ("bijection", "no_aliasing", "liveness", "no_overlap")
+    # Load-bearing names zero the score on failure. Soft: *safety*, *invariants*, *bound*.
+    # See docs/formal/SCHEME.md.
+    hard_fail_keywords = (
+        "bijection",
+        "inj",
+        "no_aliasing",
+        "liveness",
+        "no_overlap",
+        "roundtrip",
+    )
 
     passed = 0
     total = 0

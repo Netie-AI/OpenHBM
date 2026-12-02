@@ -1,0 +1,14 @@
+# Copyright 2026 The Netie Open HBM Authors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Coverplan for hbm4_ctrl_path cross-IP integration (TICKET-H07-04).
+# Bins map to scenario IDs in dv/tests/.
+# Phase-1 E2E bins live in coverplan_e2e.txt (H08-01 coverplan+recipe;
+# scenarios H08-02). This file remains the H07 cross-IP surface only.
+#
+ctrl_path_cross.sc01_anti_stub_instances
+ctrl_path_cross.sc02_anti_stub_negative
+ctrl_path_cross.sc03_integration_port_hooks
+ctrl_path_cross.sc04_refresh_drfm
+ctrl_path_cross.sc04_addr_map_rsp
+ctrl_path_cross.sc04_ecc_roundtrip

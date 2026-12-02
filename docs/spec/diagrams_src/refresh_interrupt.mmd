@@ -1,0 +1,25 @@
+%% Clean-room skeleton: periodic refresh defers traffic
+
+sequenceDiagram
+    autonumber
+    participant TREF as trefi_ctrl / refresh_mgr
+    participant FSM as bank_fsm (all banks)
+    participant DFI as dfi_bridge
+    participant AXI as axi4_slave
+
+    Note over TREF: REF_window_open [SEE-SPEC tREFI]
+    TREF->>FSM: refresh_req / DRFM_pending
+    Note over AXI,FSM: new CORE_REQ may stall (rc_cnt / refr_pending)
+    FSM->>DFI: PRE_fire (per bank if open)
+    Note over FSM: all banks idle, tRP met
+    FSM->>DFI: REF_fire (REFab or REFpb)
+    Note over FSM,DFI: REF_done after tRFC [SEE-SPEC]
+    DFI-->>TREF: REF complete / drfm_ack
+    Note over AXI: traffic resumes
+    AXI->>FSM: CORE_REQ_issue
+
+    opt DRFM path (refresh_mgr integrated)
+        TREF->>FSM: DRFM_fire after DRFM_sample
+        Note over FSM: tDRFM [SEE-SPEC]
+        FSM->>DFI: RFMpb / DRFMpb
+    end

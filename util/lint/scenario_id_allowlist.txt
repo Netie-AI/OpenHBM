@@ -1,0 +1,56 @@
+# Copyright 2026 The Netie Open HBM Authors
+# SPDX-License-Identifier: Apache-2.0
+# Grandfathered cocotb tests lacking _scNN_ (EPIC-H03 / TICKET-H03-03).
+# Format: path::test_name  (repo-relative posix). Remove when renamed.
+
+hw/ip/addr_map/dv/tests/test_addr_map.py::test_random_default_mode
+hw/ip/addr_map/dv/tests/test_addr_map.py::test_shadow_not_live_until_commit
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_single_rw_no_conflict
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_timing_t_rcd
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_bank_interleave
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_refresh_handshake
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_row_conflict
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_axi4_single_write
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_axi4_wrap_decerr
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_dfi_act_encoding
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_dfi_rd_encoding
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_dfi_wr_encoding
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_dfi_ctrlupd_handshake
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_dfi_phyupd_ack
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_powerdown_entry
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_powerdown_exit
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_selfref_entry
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_selfref_exit_timing
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_no_cmd_during_pd
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_trefi_normal_band
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_trefi_hot_band
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_trefi_cold_band
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_trefi_hysteresis_cold_to_normal
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_trefi_hysteresis_hot_to_normal
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_wrlvl_normal
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_rdlvl_normal
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_wrlvl_timeout
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_err_clears_on_new_req
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_training_inhibits_traffic
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_qos_p0_write
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_qos_p3_write
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_qos_starvation_flag
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_qos_mixed_priority
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_page_policy_open
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_ras_ce_interrupt
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_ras_ue_interrupt
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_ras_interrupt_clear
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_ras_log_fifo
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_ras_ce_count_saturate
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_phy_model_instantiation
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_dfi_cs_n_deasserts_on_cmd
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_e2e_write_no_crash
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_e2e_read_no_crash
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_training_ack_via_phy
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_pmu_normal_state
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_pmu_throttle_on_high_activity
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_pmu_gated_on_idle
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_pmu_activity_counter
+hw/ip/hbm4_ctrl/dv/tests/test_hbm4_ctrl.py::test_pmu_page_policy_wires
+hw/ip/refresh_mgr/dv/tests/test_rowhammer_adv.py::test_sixteen_high_hammer_pressure
+hw/ip/refresh_mgr/dv/tests/test_rowhammer_adv.py::test_trace_rowhammer_replay_if_present

@@ -1,3 +1,7 @@
+# OpenHBM FPV: addr_map_inj
+# mode: bmc | engine: smtbmc bitwuzla | sv2v-flat required
+# See docs/formal/SCHEME.md
+
 [options]
 mode bmc
 depth 8
@@ -7,11 +11,12 @@ multiclock off
 smtbmc bitwuzla
 
 [script]
-exec -- sh -c "sv2v -DOPENHBM_FPV addr_map_pkg.sv addr_map_xor.sv > addr_map_inj_flat.v"
+exec -- sh -c "sv2v -DOPENHBM_FPV addr_map_inj.sv addr_map_pkg.sv addr_map_xor.sv > addr_map_inj_flat.v"
 verilog_defines -D OPENHBM_FPV
 read_verilog addr_map_inj_flat.v
-prep -top addr_map_xor
+prep -top addr_map_inj_wrapper
 
 [files]
 addr_map_pkg.sv hw/ip/addr_map/rtl/addr_map_pkg.sv
 addr_map_xor.sv hw/ip/addr_map/rtl/addr_map_xor.sv
+addr_map_inj.sv hw/ip/addr_map/fpv/addr_map_inj.sv

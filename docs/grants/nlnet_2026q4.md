@@ -14,7 +14,7 @@ Netie Open HBM -- "The RISC-V of memory and AI accelerators."
 
 ## What we want to build
 
-An open-source, JEDEC JESD270-4A-compliant HBM4 controller, PHY-shim, and
+An open-source, JEDEC-aimed HBM4 controller scaffold (not JESD270-4A-compliant today), PHY-shim, and
 RISC-V-native LPU reference design released under Apache-2.0 (RTL),
 CERN-OHL-W-2.0 (analog/GDSII), and CC-BY-4.0 (docs). Specifically, by the
 end of the grant period:
@@ -38,7 +38,7 @@ The HBM4 base-die ecosystem is locked behind two NDAs (SK Hynix and
 Samsung) and one packaging cartel (TSMC CoWoS, ~85% pre-booked through
 2027). NVIDIA Rubin lands H2 2026 with 288 GB HBM4 at 22 TB/s; AMD MI455X
 in late 2026 with 432 GB at 19.6 TB/s. By 2028, the closed stacks are
-entrenched for another decade. **A royalty-free, JEDEC-compliant
+entrenched for another decade. **A royalty-free, JEDEC-aimed scaffold (not certified)
 controller -- the way RISC-V commoditised the ISA -- is the
 intervention with the highest leverage and the narrowest window.** The
 NLnet grant funds the founder year; the rest of the stack

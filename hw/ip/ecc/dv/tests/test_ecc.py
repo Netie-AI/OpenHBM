@@ -55,7 +55,7 @@ async def _drive(dut, di: int, ecc: int) -> None:
 
 
 @cocotb.test()
-async def test_no_error(dut) -> None:
+async def test_sc01_clean_roundtrip(dut) -> None:
     cocotb.start_soon(Clock(dut.clk_i, 10, unit="ns").start())
     await _reset(dut)
     di = 0x1234_5678_9ABC_DEF0 << 64 | 0x0FED_CBA9_8765_4321
@@ -70,7 +70,7 @@ async def test_no_error(dut) -> None:
 
 
 @cocotb.test()
-async def test_single_bit_flip(dut) -> None:
+async def test_sc02_single_bit_flip(dut) -> None:
     cocotb.start_soon(Clock(dut.clk_i, 10, unit="ns").start())
     await _reset(dut)
     di = 0xA5A5_5A5A_0000_FFFF << 64 | 0x3C3C_C3C3_FFFF_0000
@@ -86,7 +86,7 @@ async def test_single_bit_flip(dut) -> None:
 
 
 @cocotb.test()
-async def test_single_symbol_error(dut) -> None:
+async def test_sc03_single_symbol_error(dut) -> None:
     cocotb.start_soon(Clock(dut.clk_i, 10, unit="ns").start())
     await _reset(dut)
     di = 0x1111_2222_3333_4444 << 64 | 0x5555_6666_7777_8888
@@ -102,7 +102,7 @@ async def test_single_symbol_error(dut) -> None:
 
 
 @cocotb.test()
-async def test_double_symbol_error(dut) -> None:
+async def test_sc04_double_symbol_error(dut) -> None:
     """Two corrupted symbols on all-zero data; pattern has no unique 1-flip decode."""
     cocotb.start_soon(Clock(dut.clk_i, 10, unit="ns").start())
     await _reset(dut)
@@ -118,7 +118,7 @@ async def test_double_symbol_error(dut) -> None:
 
 
 @cocotb.test()
-async def test_ecc_bit_flip(dut) -> None:
+async def test_sc05_ecc_bit_flip(dut) -> None:
     cocotb.start_soon(Clock(dut.clk_i, 10, unit="ns").start())
     await _reset(dut)
     di = 0xDEAD_BEEF_CAFE_BABE << 64 | 0x0123_4567_89AB_CDEF

@@ -89,6 +89,27 @@ def _drive_all_inputs_idle(dut) -> None:
         _port(dut, "arqos_i", ch).value = 0
         _port(dut, "arvalid_i", ch).value = 0
         _port(dut, "rready_i", ch).value = 0
+        # Port-1 LPU idle (H09-02 dual surface; keep undriven X off AXI inputs)
+        _port(dut, "lpu_awid_i", ch).value = 0
+        _port(dut, "lpu_awaddr_i", ch).value = 0
+        _port(dut, "lpu_awlen_i", ch).value = 0
+        _port(dut, "lpu_awsize_i", ch).value = 0
+        _port(dut, "lpu_awburst_i", ch).value = 0
+        _port(dut, "lpu_awqos_i", ch).value = 0
+        _port(dut, "lpu_awvalid_i", ch).value = 0
+        _port(dut, "lpu_wdata_i", ch).value = 0
+        _port(dut, "lpu_wstrb_i", ch).value = 0
+        _port(dut, "lpu_wlast_i", ch).value = 0
+        _port(dut, "lpu_wvalid_i", ch).value = 0
+        _port(dut, "lpu_bready_i", ch).value = 0
+        _port(dut, "lpu_arid_i", ch).value = 0
+        _port(dut, "lpu_araddr_i", ch).value = 0
+        _port(dut, "lpu_arlen_i", ch).value = 0
+        _port(dut, "lpu_arsize_i", ch).value = 0
+        _port(dut, "lpu_arburst_i", ch).value = 0
+        _port(dut, "lpu_arqos_i", ch).value = 0
+        _port(dut, "lpu_arvalid_i", ch).value = 0
+        _port(dut, "lpu_rready_i", ch).value = 0
         _port(dut, "drfm_ack_i", ch).value = 0
         _port(dut, "dfi_wrdata_ack_i", ch).value = 1
         _port(dut, "dfi_rddata_i", ch).value = 0
@@ -399,7 +420,7 @@ async def test_axi4_wrap_decerr(dut) -> None:
 
 
 @cocotb.test()
-async def test_axi4_backpressure(dut) -> None:
+async def test_sc01_axi4_backpressure(dut) -> None:
     await _tb_begin(dut, watchdog_cycles=3000)
     addr = axi_pack_addr(1, 4, 0)
     _port(dut, "awid_i").value = 0
@@ -462,9 +483,10 @@ async def test_axi4_backpressure(dut) -> None:
 
 
 @cocotb.test()
-async def test_multichan_independent(dut) -> None:
-    if NUM_CH < 4:
-        return
+async def test_sc02_multichan_independent(dut) -> None:
+    assert NUM_CH >= 4, (
+        f"NUM_CHANNELS={NUM_CH} < 4 would vacuous-pass; Makefile default is 4"
+    )
     await _tb_begin(dut, watchdog_cycles=5000)
 
     async def ch0_write() -> None:
@@ -491,9 +513,10 @@ async def test_multichan_independent(dut) -> None:
 
 
 @cocotb.test()
-async def test_multichan_refresh_all(dut) -> None:
-    if NUM_CH < 4:
-        return
+async def test_sc03_multichan_refresh_all(dut) -> None:
+    assert NUM_CH >= 4, (
+        f"NUM_CHANNELS={NUM_CH} < 4 would vacuous-pass; Makefile default is 4"
+    )
     await _tb_begin(dut, watchdog_cycles=10000)
 
     saw0 = False
@@ -1032,11 +1055,37 @@ async def test_training_inhibits_traffic(dut) -> None:
         f"Expected TRAIN_WRLVL(1), got {_port(dut, 'train_state_o', 0).value}"
     )
 
+    # Hold WRLVL (no ack yet) and attempt AXI traffic; DFI must stay idle.
+    _port(dut, "awid_i", 0).value = 0
+    _port(dut, "awaddr_i", 0).value = axi_pack_addr(0, 1, 0)
+    _port(dut, "awlen_i", 0).value = 0
+    _port(dut, "awsize_i", 0).value = 3
+    _port(dut, "awburst_i", 0).value = BURST_INCR
+    _port(dut, "awvalid_i", 0).value = 1
+    _port(dut, "wdata_i", 0).value = 0xA5A5A5A5
+    _port(dut, "wstrb_i", 0).value = 0xFF
+    _port(dut, "wlast_i", 0).value = 1
+    _port(dut, "wvalid_i", 0).value = 1
+    saw_dfi_cmd = False
+    for _ in range(40):
+        await RisingEdge(dut.clk_i)
+        await Timer(1, unit="ps")
+        if int(_port(dut, "dfi_cs_n_o", 0).value) == 0:
+            saw_dfi_cmd = True
+            break
+        if int(_port(dut, "cmd_valid_o", 0).value) == 1:
+            saw_dfi_cmd = True
+            break
+    _port(dut, "awvalid_i", 0).value = 0
+    _port(dut, "wvalid_i", 0).value = 0
+    assert not saw_dfi_cmd, "DFI/cmd issued while TRAIN_WRLVL inhibit should block traffic"
+    assert int(_port(dut, "train_state_o", 0).value) == 1, "Must still be in TRAIN_WRLVL"
+
     _port(dut, "dfi_wrlvl_ack_i", 0).value = 1
     await RisingEdge(dut.clk_i)
     await Timer(1, unit="ps")
     _port(dut, "dfi_wrlvl_ack_i", 0).value = 0
-    for _ in range(3):
+    for _ in range(5):
         await RisingEdge(dut.clk_i)
         await Timer(1, unit="ps")
     assert int(_port(dut, "train_state_o", 0).value) == 0, "Should return to IDLE"
@@ -1125,18 +1174,20 @@ async def test_qos_p3_write(dut) -> None:
 @cocotb.test()
 async def test_qos_starvation_flag(dut) -> None:
     """
-    With only P0 traffic for QOS_STARVATION_LIMIT cycles,
-    qos_starvation_o must assert for channel 0.
+    Starvation counter saturates after QosStarvationLimit (64) cycles without
+    serving P3; qos_starvation_o must assert.
     """
     await _tb_begin(dut)
 
     _port(dut, "awqos_i", 0).value = 0x0
+    saw = False
     for _ in range(80):
         await RisingEdge(dut.clk_i)
         await Timer(1, unit="ps")
-
-    _ = int(_port(dut, "qos_starvation_o", 0).value)
-    assert True, "Starvation test completed without crash"
+        if int(_port(dut, "qos_starvation_o", 0).value) == 1:
+            saw = True
+            break
+    assert saw, "qos_starvation_o never asserted after QosStarvationLimit cycles"
 
 
 @cocotb.test()
@@ -1317,13 +1368,14 @@ async def test_ras_ce_count_saturate(dut) -> None:
 
 @cocotb.test()
 async def test_phy_model_instantiation(dut) -> None:
-    """Simulation elaborates with PHY/DRAM model sources (no X on DFI observables)."""
+    """After reset, DFI chip-select idle is inactive-high (no X, no early cmd)."""
     await _tb_begin(dut)
     for _ in range(10):
         await RisingEdge(dut.clk_i)
         await Timer(1, unit="ps")
     cs_n = int(_port(dut, "dfi_cs_n_o", 0).value)
-    assert cs_n in (0, 1), f"dfi_cs_n_o not 0/1: {cs_n}"
+    assert cs_n == 1, f"idle dfi_cs_n_o expected 1 (inactive), got {cs_n}"
+    assert int(_port(dut, "cmd_valid_o", 0).value) == 0, "cmd_valid must be 0 after idle reset"
 
 
 @cocotb.test()
@@ -1401,7 +1453,7 @@ async def test_training_ack_via_phy(dut) -> None:
         await Timer(1, unit="ps")
 
     state = int(_port(dut, "train_state_o", 0).value)
-    assert state in (0, 1, 4), f"Unexpected training state {state} after wrlvl"
+    assert state == 0, f"Expected TRAIN_IDLE(0) after wrlvl ack, got {state}"
 
 
 # --- P10 PMU ---
@@ -1421,31 +1473,38 @@ async def test_pmu_normal_state(dut) -> None:
 @cocotb.test()
 async def test_pmu_throttle_on_high_activity(dut) -> None:
     """
-    Continuous AXI4 writes for PMU_WINDOW cycles should
-    trigger PMU_THROTTLE state (activity >= 75% threshold).
+    Sustained completed AXI writes across banks must drive sched_cmd_valid
+    densely enough to hit PMU_THROTTLE (activity >= 75% of PmuWindow).
     """
-    await _tb_begin(dut)
+    await _tb_begin(dut, watchdog_cycles=20000)
 
     throttle_seen = False
-    for cycle in range(1200):
-        _port(dut, "awvalid_i", 0).value = 1
-        _port(dut, "awaddr_i", 0).value = (cycle * 8) & 0xFFFF
-        _port(dut, "awlen_i", 0).value = 0
-        _port(dut, "awsize_i", 0).value = 3
-        _port(dut, "awburst_i", 0).value = BURST_INCR
-        await RisingEdge(dut.clk_i)
-        await Timer(1, unit="ps")
-        state = int(_port(dut, "pmu_state_o", 0).value)
-        if state == 1:
-            throttle_seen = True
+    # Flood completed single-beat writes across banks to maximize cmd density.
+    for i in range(400):
+        bank = i % 16
+        await _axi_write_single(
+            dut, bank=bank, row=(i % 8) + 1, col=(i % 8) * 2, axid=i & 0xF
+        )
+        _port(dut, "bready_i", 0).value = 1
+        for _ in range(40):
+            await RisingEdge(dut.clk_i)
+            await Timer(1, unit="ps")
+            if int(_port(dut, "pmu_state_o", 0).value) == 1:
+                throttle_seen = True
+                break
+            if int(_port(dut, "bvalid_o", 0).value) == 1:
+                break
+        _port(dut, "bready_i", 0).value = 0
+        if throttle_seen:
             break
-    _port(dut, "awvalid_i", 0).value = 0
-    assert True, f"PMU throttle test completed, throttle_seen={throttle_seen}"
+    assert throttle_seen, (
+        "PMU_THROTTLE never reached under sustained multi-bank AXI write flood"
+    )
 
 
 @cocotb.test()
 async def test_pmu_gated_on_idle(dut) -> None:
-    """After PMU_IDLE_CNT idle cycles, PMU should be GATED or still NORMAL."""
+    """After PmuIdleCnt (256) idle cycles, PMU must enter GATED."""
     await _tb_begin(dut)
 
     for _ in range(280):
@@ -1453,12 +1512,12 @@ async def test_pmu_gated_on_idle(dut) -> None:
         await Timer(1, unit="ps")
 
     state = int(_port(dut, "pmu_state_o", 0).value)
-    assert state in [0, 2], f"Expected NORMAL(0) or GATED(2) after idle, got {state}"
+    assert state == 2, f"Expected PMU_GATED(2) after idle, got {state}"
 
 
 @cocotb.test()
 async def test_pmu_activity_counter(dut) -> None:
-    """activity_cnt_o increments with commands, resets at window boundary."""
+    """activity_cnt_o must rise after a completed AXI write produces cmds."""
     await _tb_begin(dut)
 
     for _ in range(10):
@@ -1467,19 +1526,19 @@ async def test_pmu_activity_counter(dut) -> None:
 
     cnt_before = int(_port(dut, "pmu_activity_cnt_o", 0).value)
 
-    _port(dut, "awvalid_i", 0).value = 1
-    _port(dut, "awaddr_i", 0).value = 0x40
-    _port(dut, "awlen_i", 0).value = 0
-    _port(dut, "awsize_i", 0).value = 3
-    _port(dut, "awburst_i", 0).value = BURST_INCR
-    for _ in range(20):
+    await _axi_write_single(dut, bank=0, row=2, col=0, axid=1)
+    _port(dut, "bready_i", 0).value = 1
+    cnt_after = cnt_before
+    for _ in range(80):
         await RisingEdge(dut.clk_i)
         await Timer(1, unit="ps")
-    _port(dut, "awvalid_i", 0).value = 0
+        cnt_after = int(_port(dut, "pmu_activity_cnt_o", 0).value)
+        if cnt_after > cnt_before:
+            break
+    _port(dut, "bready_i", 0).value = 0
 
-    cnt_after = int(_port(dut, "pmu_activity_cnt_o", 0).value)
-    assert cnt_after >= cnt_before, (
-        f"Activity counter should not decrease: {cnt_before} → {cnt_after}"
+    assert cnt_after > cnt_before, (
+        f"Activity counter must increase after AXI write: {cnt_before} -> {cnt_after}"
     )
 
 

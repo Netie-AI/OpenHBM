@@ -3,6 +3,12 @@
 :toc: left
 :icons: font
 
+WARNING: *Canonical numeric source.* This file is the *only numeric timing
+source* for the controller. Exact values stay `[SEE-SPEC]` or
+`[CSR-DEFAULT]` / CSR-programmable; do not invent tables or paste JEDEC
+numbers into RTL or other docs. Phase order and named arrival events live
+in link:arrival_timeline_cleanroom.md[docs/spec/arrival_timeline_cleanroom.md].
+
 WARNING: This document is a *clean-room summary* of timing parameters
 relevant to the Netie Open HBM controller, derived from the public JEDEC
 JESD270-4A press release (December 2025) and from public Cadence /
@@ -92,6 +98,27 @@ register file.
   treats this as worst-case.
 * `tREFW` extension under DRFM defer is implementation-defined; our
   policy lives in `docs/arch/refresh_policy.md`.
+
+== Named arrival events
+
+Phase order and event definitions (no JEDEC numerics) are in
+link:arrival_timeline_cleanroom.md[docs/spec/arrival_timeline_cleanroom.md].
+Mermaid skeletons: `docs/spec/diagrams_src/*.mmd`. Exact delays stay
+`[SEE-SPEC]` / CSR-programmable above.
+
+Cross-links (link text = event name):
+
+* link:arrival_timeline_cleanroom.md[ACT_fire]
+* link:arrival_timeline_cleanroom.md[RCD_done]
+* link:arrival_timeline_cleanroom.md[CAS_fire]
+* link:arrival_timeline_cleanroom.md[PRE_fire]
+* link:arrival_timeline_cleanroom.md[RP_done]
+* link:arrival_timeline_cleanroom.md[RC_ok]
+* link:arrival_timeline_cleanroom.md[WRDATA_launch]
+* link:arrival_timeline_cleanroom.md[RDDATA_first_beat]
+* link:arrival_timeline_cleanroom.md[REF_fire]
+* link:arrival_timeline_cleanroom.md[DRFM_fire]
+
 
 == References
 

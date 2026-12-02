@@ -1,7 +1,7 @@
 // Copyright 2026 The Netie Open HBM Authors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Top: NUM_CHANNELS pseudo-channels, each an independent AXI4 + 16-bank cluster.
+// Top: NUM_CHANNELS pseudo-channels, each with dual AXI4 (host+LPU) + 16-bank cluster.
 `default_nettype none
 `timescale 1ns/1ps
 
@@ -57,6 +57,43 @@ module hbm4_ctrl #(
     output logic                  rlast_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
     output logic                  rvalid_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
     input  logic                  rready_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+
+    // Port-1 LPU AXI (H09-02) -- same reduced-full subset as Port-0
+    input  logic [AXI_ID_W-1:0]     lpu_awid_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [AXI_ADDR_W-1:0]   lpu_awaddr_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [7:0]              lpu_awlen_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [2:0]              lpu_awsize_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [1:0]              lpu_awburst_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [3:0]              lpu_awqos_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic                    lpu_awvalid_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    output logic                    lpu_awready_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+
+    input  logic [AXI_DATA_W-1:0]    lpu_wdata_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [AXI_DATA_W/8-1:0] lpu_wstrb_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic                    lpu_wlast_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic                    lpu_wvalid_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    output logic                    lpu_wready_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+
+    output logic [AXI_ID_W-1:0] lpu_bid_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    output logic [1:0]          lpu_bresp_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    output logic                lpu_bvalid_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic                lpu_bready_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+
+    input  logic [AXI_ID_W-1:0]   lpu_arid_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [AXI_ADDR_W-1:0] lpu_araddr_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [7:0]            lpu_arlen_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [2:0]            lpu_arsize_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [1:0]            lpu_arburst_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic [3:0]            lpu_arqos_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic                  lpu_arvalid_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    output logic                  lpu_arready_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+
+    output logic [AXI_ID_W-1:0]   lpu_rid_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    output logic [AXI_DATA_W-1:0] lpu_rdata_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    output logic [1:0]            lpu_rresp_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    output logic                  lpu_rlast_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    output logic                  lpu_rvalid_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
+    input  logic                  lpu_rready_i [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
 
     output logic                  cmd_valid_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
     output hbm4_ctrl_pkg::cmd_e  cmd_o [0:NUM_CHANNELS-1],  // verilog_lint: waive unpacked-dimensions-range-ordering
@@ -191,6 +228,37 @@ module hbm4_ctrl #(
           .rlast_o            (rlast_o[ch]),
           .rvalid_o           (rvalid_o[ch]),
           .rready_i           (rready_i[ch]),
+          .lpu_awid_i         (lpu_awid_i[ch]),
+          .lpu_awaddr_i       (lpu_awaddr_i[ch]),
+          .lpu_awlen_i        (lpu_awlen_i[ch]),
+          .lpu_awsize_i       (lpu_awsize_i[ch]),
+          .lpu_awburst_i      (lpu_awburst_i[ch]),
+          .lpu_awqos_i        (lpu_awqos_i[ch]),
+          .lpu_awvalid_i      (lpu_awvalid_i[ch]),
+          .lpu_awready_o      (lpu_awready_o[ch]),
+          .lpu_wdata_i        (lpu_wdata_i[ch]),
+          .lpu_wstrb_i        (lpu_wstrb_i[ch]),
+          .lpu_wlast_i        (lpu_wlast_i[ch]),
+          .lpu_wvalid_i       (lpu_wvalid_i[ch]),
+          .lpu_wready_o       (lpu_wready_o[ch]),
+          .lpu_bid_o          (lpu_bid_o[ch]),
+          .lpu_bresp_o        (lpu_bresp_o[ch]),
+          .lpu_bvalid_o       (lpu_bvalid_o[ch]),
+          .lpu_bready_i       (lpu_bready_i[ch]),
+          .lpu_arid_i         (lpu_arid_i[ch]),
+          .lpu_araddr_i       (lpu_araddr_i[ch]),
+          .lpu_arlen_i        (lpu_arlen_i[ch]),
+          .lpu_arsize_i       (lpu_arsize_i[ch]),
+          .lpu_arburst_i      (lpu_arburst_i[ch]),
+          .lpu_arqos_i        (lpu_arqos_i[ch]),
+          .lpu_arvalid_i      (lpu_arvalid_i[ch]),
+          .lpu_arready_o      (lpu_arready_o[ch]),
+          .lpu_rid_o          (lpu_rid_o[ch]),
+          .lpu_rdata_o        (lpu_rdata_o[ch]),
+          .lpu_rresp_o        (lpu_rresp_o[ch]),
+          .lpu_rlast_o        (lpu_rlast_o[ch]),
+          .lpu_rvalid_o       (lpu_rvalid_o[ch]),
+          .lpu_rready_i       (lpu_rready_i[ch]),
           .cmd_valid_o        (cmd_valid_o[ch]),
           .cmd_o              (cmd_o[ch]),
           .cmd_bank_o         (cmd_bank_o[ch]),

@@ -1,12 +1,14 @@
 // hw/vendor/dramsim3_ref.lock.hjson
 // DRAMsim3 -- the source we patch into hw/vip/dramsim4/ for HBM4 timing.
 // License: MIT.
+// Pin: 29817593b3389f1337235d63cac515024ab8fd6e (2021-04-05) -- tip of
+// upstream master / tag 1.0.0 at pin time; no newer commits on the remote.
 {
   name:        "dramsim3_ref",
   target_dir:  "third_party/dramsim3_ref",
   license:     "MIT",
   upstream: {
     url:         "https://github.com/umd-memsys/DRAMsim3.git",
-    rev:         "0000000000000000000000000000000000000000",
+    rev:         "29817593b3389f1337235d63cac515024ab8fd6e",
   },
 }

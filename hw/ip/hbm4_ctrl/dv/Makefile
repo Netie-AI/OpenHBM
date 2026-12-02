@@ -19,6 +19,7 @@ VERILOG_SOURCES = \
   $(CURDIR)/../rtl/hbm4_ctrl_axi4_pkg.sv \
   $(CURDIR)/../rtl/hbm4_ctrl_pkg.sv \
   $(CURDIR)/../rtl/hbm4_ctrl_axi4_slave.sv \
+  $(CURDIR)/../rtl/hbm4_ctrl_port_arb.sv \
   $(CURDIR)/../rtl/hbm4_ctrl_bank_fsm.sv \
   $(CURDIR)/../rtl/hbm4_ctrl_scheduler.sv \
   $(CURDIR)/../rtl/hbm4_ctrl_dfi_bridge.sv \

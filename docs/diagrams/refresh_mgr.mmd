@@ -1,0 +1,13 @@
+%% refresh_mgr leaf: PRAC / DRFM / credit handshake (block level)
+%% Clean-room: no JEDEC numeric paste. Timing -> [SEE-SPEC] hbm4_timing.adoc
+
+flowchart TB
+  act["act_valid_i<br/>bg / ba / row"] --> prac["PRAC / Misra-Gries<br/>per-bank top-K"]
+  trefw["trefw_tick_i"] --> decay["counter decay<br/>+ credit replenish"]
+  decay --> credits["per-bank credits"]
+  prac -->|"count >= PracThresh"| arm{"credit left<br/>and not pending?"}
+  credits --> arm
+  arm -->|yes| pending["drfm_pending_o<br/>+ latched target"]
+  arm -->|no| alert["prac_overflow_alert_o"]
+  pending --> ack["drfm_ack_i"]
+  ack --> clear["clear PRAC slots<br/>decrement credit<br/>deassert pending"]

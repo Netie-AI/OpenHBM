@@ -86,3 +86,56 @@ dist/
 # JEDEC PDFs (NEVER commit these)
 *.pdf
 !docs/spec/*.pdf.placeholder
+
+# Devcontainer host-side caches (see .devcontainer/devcontainer.json "mounts").
+# On Windows, ${localEnv:HOME} is often unset -- the devcontainer config falls
+# back to ${localEnv:USERPROFILE}, so the cache lives under
+# %USERPROFILE%\.cache\oss-cad-suite (outside this repo). Ignored here too in
+# case a local copy ever ends up nested inside the workspace.
+.cache/oss-cad-suite/
+
+# --- laptop wip 2026-12-02: keep secrets and bulky files out of commits ---
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+id_rsa
+id_ed25519
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+Thumbs.db
+*.log
+*.sqlite
+*.sqlite3
+dist/
+build/
+.next/
+coverage/
+*.egg-info/
+.idea/
+.vscode/
+*.pyc
+*.bundle
+*.zip
+*.7z
+*.tar
+*.tar.gz
+.venv*/
+venv/
+env/
+__pycache__/

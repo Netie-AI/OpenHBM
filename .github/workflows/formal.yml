@@ -9,6 +9,8 @@ on:
       - 'hw/ip/**/rtl/**'
       - 'hw/ip/**/fpv/**'
       - 'hw/formal/**'
+      - 'tools/formal/**'
+      - '.github/workflows/formal.yml'
   push:
     branches: [main]
   schedule:
@@ -22,6 +24,9 @@ jobs:
   symbiyosys:
     name: SymbiYosys (${{ matrix.ip }})
     runs-on: ubuntu-24.04
+    env:
+      FORMAL_DEPTH_MULT: ${{ github.event_name == 'schedule' && '2' || '1' }}
+      FORMAL_RUN_LIVENESS: ${{ github.event_name == 'schedule' && '1' || '0' }}
     strategy:
       fail-fast: false
       matrix:
@@ -51,24 +56,23 @@ jobs:
           sudo mv sv2v-bin/sv2v-Linux/sv2v /usr/local/bin/sv2v
           sv2v --version
 
+      - name: Verify formal toolchain
+        run: |
+          command -v sby
+          command -v sv2v
+          command -v yosys
+
       - name: Run SymbiYosys
         run: |
-          shopt -s nullglob
-          had_any=0
-          for sby in hw/ip/${{ matrix.ip }}/fpv/*.sby; do
-            had_any=1
-            echo "[formal] $sby"
-            sby -f "$sby"
-          done
-          if [ "$had_any" = "0" ]; then
-            echo "No .sby files for ${{ matrix.ip }} yet -- skipping."
-          fi
+          chmod +x tools/formal/run_sby.sh
+          echo "FORMAL_DEPTH_MULT=${FORMAL_DEPTH_MULT} FORMAL_RUN_LIVENESS=${FORMAL_RUN_LIVENESS}"
+          tools/formal/run_sby.sh "${{ matrix.ip }}"
 
       - name: Upload formal traces
         if: failure()
         uses: actions/upload-artifact@v6
         with:
-          name: formal-${{ matrix.ip }}
+          name: formal-${{ matrix.ip }}-d${{ env.FORMAL_DEPTH_MULT }}
           path: hw/ip/${{ matrix.ip }}/fpv/*/
           if-no-files-found: warn
           retention-days: 30

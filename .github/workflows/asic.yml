@@ -23,6 +23,8 @@ on:
         default: addr_map
   schedule:
     # Weekly Sunday 04:00 UTC -- the open PD runs are slow but cheap
+    # H11 Mode B honesty surface (lint-docs): util/lint/check_pd_signoff_ready.py
+    # -- no Cadence/Synopsys commercial EDA jobs here (H12 PARKED)
     - cron: '0 4 * * 0'
 
 concurrency:
@@ -78,6 +80,8 @@ jobs:
         if: matrix.flow == 'ieda_sky130'
         run: docker pull iedaopensource/release:latest
 
+      # ieda_sky130 is an optional second-source (see docs/legal/export_control.md).
+      # Missing sky130 demos in the Docker image exit 0 with status=skipped.
       - name: Run SiliconCompiler flow
         run: uv run python pd/sc_flows/runner.py --flow ${{ matrix.flow }} --top ${{ matrix.top }}
 

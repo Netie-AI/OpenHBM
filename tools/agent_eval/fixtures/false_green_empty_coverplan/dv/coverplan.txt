@@ -1,0 +1,1 @@
+# Intentional false-green: file exists but zero required bins.

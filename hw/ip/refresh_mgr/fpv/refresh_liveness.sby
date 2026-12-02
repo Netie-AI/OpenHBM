@@ -1,7 +1,12 @@
+# OpenHBM FPV: refresh_liveness
+# mode: bmc | engine: smtbmc bitwuzla | sv2v-flat required
+# See docs/formal/SCHEME.md
+# hard_fail (agent-eval): yes (liveness in filename)
+
 [options]
 mode bmc
 depth 12
-timeout 600
+timeout 1800
 multiclock off
 
 [engines]
