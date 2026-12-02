@@ -43,6 +43,7 @@ generation rule, and the assertion-first workflow.
 | Vendor an external dependency                           | `util/vendor.py` + `hw/vendor/*.lock.hjson`       |
 | Run an ASIC flow                                        | `pd/sc_flows/<target>.py`                         |
 | Reproduce the toolchain                                 | `flake.nix` or `.devcontainer/devcontainer.json`  |
+| Run Idea→Paper / Cortex research flow                   | `docs/cortex/UNIVERSAL_SPINE.md`                  |
 
 ## What you must NOT do
 

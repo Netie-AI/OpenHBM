@@ -1,0 +1,24 @@
+\begin{table}[!b]
+\caption{Per-Phase Verification Summary, hbm4\_ctrl v0.2}
+\label{tab:phases}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{0.50\columnwidth}rrr@{}}
+\toprule
+\textbf{Phase} & \textbf{Feature} & \textbf{New} & \textbf{Total} & \textbf{Score} \\
+\midrule
+v0.1 & Bank FSM + Round-robin scheduler & 8 & 8 & 100/100 \\
+P1 & AXI4 full compliance (INCR/WRAP) & 2 & 10 & 100/100 \\
+P2 & 16-channel scale-out (N=4 DV) & 2 & 12 & 100/100 \\
+P3 & DFI 5.0 ctrlupd/phyupd & 5 & 15 & 100/100 \\
+P4 & Power-down/self-refresh FSM & 5 & 20 & 100/100 \\
+P5 & Temperature-aware refresh & 5 & 25 & 100/100 \\
+P6 & Write-leveling/read-training & 5 & 30 & 100/100 \\
+P7 & QoS DWRR scheduler (4 classes) & 5 & 35 & 100/100 \\
+P8 & RAS / error injection & 5 & 40 & 100/100 \\
+P9 & HBM4 PHY/DRAM behavioural models & 5 & 45 & 100/100 \\
+P10 & Power management unit (PMU) & 5 & 50 & 100/100 \\
+\bottomrule
+\end{tabular}
+\end{table}

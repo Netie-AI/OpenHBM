@@ -1,0 +1,19 @@
+\begin{table}[t]
+\caption{OpenHBM vs.\ nearest open and commercial DRAM controller alternatives.}
+\label{tab:comparison}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.20\columnwidth}p{0.235\columnwidth}p{0.235\columnwidth}p{0.235\columnwidth}@{}}
+\toprule
+\textbf{Dimension} & \textbf{OpenHBM v0.2} & \textbf{LiteDRAM} & \textbf{Vendor IP} \\
+\midrule
+DRAM target & HBM4\newline (JESD270-4) & DDR3/\newline DDR4/\newline LPDDR & HBM2e/\newline HBM3 \\
+Formal proofs & 30 SVA\newline (BMC $d{=}24$) & None public & NDA \\
+Directed tests & 50 cocotb & Sim only & NDA \\
+Open PDK flow & SKY130 +\newline IHP SG13G2 & FPGA only & None \\
+License & Apache 2.0 & BSD & Proprietary \\
+DFI version & 5.0 & 3.1 & 5.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

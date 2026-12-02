@@ -1,0 +1,46 @@
+{
+  "name": "hbm4_ctrl",
+  "score": 0.0,
+  "threshold": 80.0,
+  "passed": false,
+  "stages": [
+    {
+      "stage": "lint",
+      "score_unit": 1.0,
+      "detail": "clean",
+      "hard_fail": false
+    },
+    {
+      "stage": "elab",
+      "score_unit": 1.0,
+      "detail": "clean",
+      "hard_fail": false
+    },
+    {
+      "stage": "sim_pass",
+      "score_unit": 1.0,
+      "detail": "10/10 passed under verilator (rc=0); results=results.xml; testcase_nodes=10",
+      "hard_fail": false
+    },
+    {
+      "stage": "func_cov",
+      "score_unit": 1.0,
+      "detail": "7/7 bins hit (100.0%)",
+      "hard_fail": false
+    },
+    {
+      "stage": "formal",
+      "score_unit": 0.0,
+      "detail": "0/1 sby tasks passed\nFAIL: hbm4_ctrl_liveness.sby (rc=16)",
+      "hard_fail": true
+    }
+  ],
+  "weights": {
+    "lint": 10.0,
+    "elab": 10.0,
+    "sim_pass": 25.0,
+    "func_cov": 20.0,
+    "formal": 20.0,
+    "mutation": 15.0
+  }
+}

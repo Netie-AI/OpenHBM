@@ -1,0 +1,289 @@
+% Copyright 2026 The Netie Open HBM Authors
+% SPDX-License-Identifier: Apache-2.0
+% OpenHBM v0.2 arXiv preprint — cs.AR
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage[hidelinks]{hyperref}
+
+% Figure paths relative to arxiv_package/
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{OpenHBM: A Formally-Verified Open-Source HBM4 Memory Controller with Harness-Gated AI-Assisted RTL Development}
+
+\author{\IEEEauthorblockN{Oo Jian Hong}
+\IEEEauthorblockA{AI Engineer, \textit{Netie AI}\\
+Malaysia\\
+\url{https://github.com/Netie-AI/OpenHBM}}}
+
+\maketitle
+
+\begin{abstract}
+High Bandwidth Memory 4 (HBM4, JESD270-4, April 2025) targets 2\,TB/s aggregate bandwidth across 32 pseudo-channels, yet no open-source controller implementation with public verification evidence exists. We present OpenHBM v0.2, comprising 14 SystemVerilog modules (2,654 source lines) whose correctness is established by three independent mechanisms: 50 directed cocotb tests compared cycle-accurately against a Python reference model (\texttt{PASS=50, FAIL=0}), 30 SystemVerilog assertions proved by SymbiYosys bounded model checking at depth~24 using the bitwuzla SMT solver, and continuous-integration ASIC synthesis flows targeting SkyWater SKY130 and IHP SG13G2. A behavioural DFI~5.0 PHY model enforces \texttt{tRCD}=4, \texttt{tRAS}=10, \texttt{tRP}=4, \texttt{tRC}=14 cycle constraints and temperature-stratified refresh (\texttt{tREFI} $\in \{3900, 7800, 15600\}$ cycles) without silicon characterisation. Development proceeded through eleven harness-gated phases under a structured human--AI methodology (nieda-eval score: 100/100 across all phases). All RTL is released under Apache~2.0 at \url{https://github.com/Netie-AI/OpenHBM}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+HBM4, memory controller, formal verification, cocotb, open-source hardware, DFI 5.0, AI-assisted RTL
+\end{IEEEkeywords}
+
+\section{Introduction}
+HBM4 pseudo-channel bandwidth requirements, up to 64\,GB/s per channel at 8\,Gb/s/pin, place the memory controller on the critical path of every AI accelerator design~\cite{jedec_jesd270_4}. Closed-source controller IP from major vendors carries restrictive licensing that precludes sovereign silicon programmes and academic research requiring full RTL visibility. The open-hardware community has addressed analogous gaps in processors (RISC-V~\cite{waterman2014riscv}), SRAMs (OpenRAM~\cite{guthaus2016openram}), and SoC infrastructure (OpenTitan~\cite{meza2023opentitan}), but no HBM controller with public formal verification evidence exists.
+
+OpenHBM fills this gap. Table~\ref{tab:comparison} compares OpenHBM against the two closest open alternatives across five verification and silicon-readiness dimensions; OpenHBM is the only entry with both a machine-checked formal proof and an open PDK synthesis flow.
+
+\input{tables/table4_comparison}
+
+\section{Related Work}
+LiteDRAM~\cite{litedram} is the most widely deployed open DRAM controller, with bank machines and timing enforcement for FPGA DDR3/DDR4. It carries no HBM pseudo-channel semantics, no DFI~5.0 width scaling, and no public SymbiYosys proof. OpenHBM's bank FSM and scheduler are clean-room implementations aligned to JESD270-4 timing parameters rather than a LiteDRAM derivative.
+
+The PULP group's AXI infrastructure~\cite{kurth2020axi} provides high-performance on-chip interconnect; MemPool and Snitch integrate shared-L1 scratchpad, not stacked DRAM. OpenTitan~\cite{meza2023opentitan} includes formally verified SRAM and flash controllers, but their threat model addresses on-die security rather than off-chip DRAM timing protocol compliance. OpenHBM borrows OpenTitan's register-tool and \texttt{lowrisc\_prim} CDC primitives for the CSR layer; the DRAM command path is new.
+
+To our knowledge, OpenHBM is the first public release combining HBM4-oriented RTL, cycle-accurate Python golden-model checking, machine-checked SVA proofs, and CI-integrated 130\,nm synthesis in a single repository.
+
+\section{Architecture}
+Figure~\ref{fig:arch} shows the module hierarchy. Table~\ref{tab:modules} lists all 14 RTL files (11 modules and three packages). Parameterized scale-out uses \texttt{NUM\_CHANNELS}; the default verification configuration sets \texttt{NUM\_CHANNELS=4} with 16 banks per channel (four bank groups $\times$ four banks).
+
+\input{tables/table3_modules}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth,keepaspectratio]{fig1.png}
+  \caption{hbm4\_ctrl top-level architecture (host AXI4 $\rightarrow$ controller $\rightarrow$ DFI~5.0 PHY shim). The PHY boundary is behavioural simulation-only; ECC is a stub in v0.2.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Datapath}
+Host traffic enters through \texttt{hbm4\_ctrl\_axi4\_slave}, which implements full AXI4 with depth-four FIFOs. \texttt{hbm4\_ctrl\_scheduler} implements deficit-weighted round-robin across four priority classes (weights $W{=}\{8,4,2,1\}$); a starvation counter saturating at 64 cycles promotes class-3 requests regardless of deficit, bounding worst-case latency to $64{+}\mathrm{max\_burst}$ cycles. Sixteen \texttt{hbm4\_ctrl\_bank\_fsm} instances per channel enforce DRAM timing states (idle, activate, read, write, precharge). The \texttt{hbm4\_ctrl\_dfi\_bridge} maps internal commands to DFI~5.0 signals including \texttt{ctrlupd} and \texttt{phyupd} handshakes~\cite{dfi_group_5_0}. Figure~\ref{fig:bankfsm} shows the per-bank state machine that gates every activate, read, write, and precharge command.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth,keepaspectratio]{fig2.png}
+  \caption{Per-bank DRAM timing FSM (\texttt{hbm4\_ctrl\_bank\_fsm}). Counter-qualified transitions enforce \texttt{tRCD}, \texttt{tRAS}, \texttt{tRP}, and \texttt{tRC} before commands issue to the DFI bridge.}
+  \label{fig:bankfsm}
+\end{figure}
+
+\subsection{Supporting Subsystems}
+Power-down and self-refresh are handled by \texttt{hbm4\_ctrl\_pwrdn}. Temperature-aware refresh scaling is implemented in \texttt{hbm4\_ctrl\_trefi\_ctrl} with base, cold, and hot \texttt{tREFI} periods (7\,800, 15\,600, and 3\,900 cycles in the DV clock domain). Write-leveling and read-training sequencing live in \texttt{hbm4\_ctrl\_training}. Reliability, availability, and serviceability (RAS) logging (\texttt{hbm4\_ctrl\_ras}) latches correctable and uncorrectable events. The power-management unit (\texttt{hbm4\_ctrl\_pmu}) monitors activity and enters a gated low-power state. Figure~\ref{fig:pwrdn} details the channel power-down FSM that asserts \texttt{inhibit\_cmds} and drives \texttt{cke\_req} through DFI low-power entry and exit.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth,keepaspectratio]{fig3.png}
+  \caption{Channel power-down/self-refresh FSM (\texttt{hbm4\_ctrl\_pwrdn}). Entry requires all banks idle; exit from self-refresh waits \texttt{T\_XSR}=200 cycles before traffic resumes.}
+  \label{fig:pwrdn}
+\end{figure}
+
+\subsection{Parameters and Limitations}
+\texttt{hbm4\_ctrl\_pkg} defines all timing constants: \texttt{T\_RCD}=4, \texttt{T\_RAS}=10, \texttt{T\_RP}=4, \texttt{T\_RC}=14, \texttt{T\_CKE}=3, \texttt{T\_XSR}=200, \texttt{TREFI\_BASE}=7800 cycles. Full 32-channel, 2048-bit DFI width is planned for v0.3. The ECC IP block exists under \texttt{hw/ip/ecc/} but is \textbf{not wired} to the controller datapath in v0.2, chipkill remains future work. The \texttt{trefi\_cycles\_o} output is not yet connected to a \texttt{refresh\_mgr} instance.
+
+\section{Verification Methodology}
+OpenHBM employs three complementary verification layers (Figure~\ref{fig:vflow}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth,keepaspectratio]{fig4.png}
+  \caption{Three-layer verification: cocotb dynamic simulation, SymbiYosys formal BMC, and SiliconCompiler ASIC PD in CI, unified by the nieda-eval harness.}
+  \label{fig:vflow}
+\end{figure}
+
+\subsection{Layer 1: cocotb Behavioral Co-Simulation}
+Every test compares RTL output against a Python golden reference (\texttt{hbm4\_ctrl\_ref.py}), not handwritten expected vectors~\cite{cocotb,venkataraman2021cocotb}. Verilator 5.047 serves as the simulation backend. The v0.2 suite comprises 50 directed tests with a perfect pass rate (\texttt{PASS=50, FAIL=0}).
+
+\input{tables/table1_phase_summary}
+
+\subsection{Layer 2: SymbiYosys Formal Verification}
+Formal proofs target a sv2v-flattened netlist (2,644 lines) because Yosys cannot parse package imports in module headers~\cite{wolf2013yosys,symbiyosys}. SymbiYosys runs bounded model checking at depth~24 with the bitwuzla solver. The formal wrapper encodes 30 SystemVerilog assertions covering bank FSM timing, DFI encoding, power-down safety, temperature bands, training, QoS, RAS, and PMU invariants, all proved to BMC depth~24.
+
+\subsection{Layer 3: SiliconCompiler ASIC PD in CI}
+Weekly GitHub Actions invoke SiliconCompiler flows for two open 130\,nm PDK targets, SKY130 and IHP SG13G2 (IHP130 demo)~\cite{olofsson2022sc}. The repository configures \texttt{pd/sc\_flows/sky130.py} and \texttt{pd/sc\_flows/ihp130.py}; artifacts are uploaded as \texttt{sc\_summary.json}. \textbf{Synthesis area, cell count, and critical-path results are pending CI artifact collection}, no \texttt{sc\_summary.json} is checked into this release package. The ASAP7 PDK appears in the cross-flow matrix for comparative synthesis only; it is \textbf{not} a fabrication target.
+
+\subsection{nieda-eval Harness}
+nieda-eval weights five pipeline stages: lint 10\,pts, elaboration 10\,pts, simulation pass rate 25\,pts, functional coverage 20\,pts, and formal 20\,pts (mutation 15\,pts, disabled in v0.2 release gate). A phase advances only when the aggregate score exceeds 80/100; v0.2 recorded 100/100 across all eleven phases (v0.1, P1--P10), with cumulative test count growing monotonically from 8 to 50 (Fig.~\ref{fig:score}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth,keepaspectratio]{fig5_score_progression.png}
+  \caption{Per-phase nieda-eval scores (all 100/100) and cumulative cocotb test count from v0.1 through P10.}
+  \label{fig:score}
+\end{figure}
+
+\input{tables/table2_toolchain}
+
+\section{PHY Behavioral Model}
+\texttt{hbm4\_ctrl} provides a cycle-accurate behavioural HBM4 timing model comprising 193 lines of SystemVerilog (\texttt{hbm4\_phy\_model.sv}, \texttt{hbm4\_dram\_model.sv}) and 59 lines of Python (\texttt{hbm4\_ctrl\_ref.py}), jointly establishing a closed-loop verification environment without a vendor hard macro.
+
+\textbf{Bank timing enforcement.} Each \texttt{hbm4\_ctrl\_bank\_fsm} instance implements a seven-state machine (IDLE, ACT, RCD, ACTIVE, WAIT\_RAS, PRE, RP) with dedicated down-counters for \texttt{tRCD}, \texttt{tRAS}, \texttt{tRP}, and \texttt{tRC}. A new row activate is accepted in IDLE only after \texttt{rc\_cnt} reaches \texttt{T\_RC}=14 cycles; the FSM then issues ACT, waits \texttt{T\_RCD}=4 cycles in RCD before entering ACTIVE, and refuses precharge until \texttt{ras\_cnt} satisfies \texttt{T\_RAS}=10. The timing parameters satisfy
+\begin{equation}
+  t_{\mathrm{RC}} \leq t_{\mathrm{RAS}} + t_{\mathrm{RP}}, \quad
+  t_{\mathrm{RC}}|_{\mathrm{v0.2}} = 14 = 10 + 4.
+\end{equation}
+The Python golden reference (\texttt{hbm4\_ctrl\_ref.py}) mirrors the same counter semantics: every cocotb bank test samples FSM state and command outputs cycle-by-cycle and fails on any transition that violates the reference schedule. SymbiYosys properties \texttt{a\_rcd}, \texttt{a\_ras}, and \texttt{a\_no\_rdwr\_idle} prove these invariants to BMC depth~24 independently of the testbench stimulus.
+
+\textbf{DFI~5.0 handshake modelling.} The \texttt{hbm4\_ctrl\_dfi\_bridge} encodes internal \texttt{cmd\_e} values onto DFI RAS/CAS/WE/address fields and runs a periodic \texttt{ctrlupd} sequencer: after a programmable idle interval the bridge asserts \texttt{dfi\_ctrlupd\_req\_o} until the PHY acknowledges, then holds the update window while \texttt{dfi\_ctrlupd\_ack\_i} remains high. Command traffic is suppressed during \texttt{ctrlupd\_inhibit} and whenever \texttt{inhibit\_cmds\_i} is asserted by the training or power-down FSMs. \texttt{dfi\_phyupd\_ack\_o} tracks \texttt{dfi\_phyupd\_req\_i} combinationally so PHY-initiated updates gate the command path. Formal properties \texttt{ap\_ctrlupd\_hold}, \texttt{ap\_no\_cmd\_ctrlupd}, and \texttt{ap\_phyupd\_gated} lock these rules. At the PHY boundary, \texttt{cke\_req\_i} from \texttt{hbm4\_ctrl\_pwrdn} drives \texttt{dfi\_cke\_o}; power-down entry waits for all banks idle, asserts low-power request, and deasserts CKE only after \texttt{dfi\_lp\_ctrl\_ack\_i}, with formal checks P4F1--P4F4 enforcing that commands are inhibited in low-power states. CKE transitions respect
+\begin{equation}
+  T_{\mathrm{CKE}} = 3~\text{cycles}
+\end{equation}
+before any clock-enable edge takes effect.
+
+\textbf{Temperature-aware refresh.} \texttt{hbm4\_ctrl\_trefi\_ctrl} maps an 8-bit \texttt{temp\_celsius\_i} input into three bands (COLD, NORMAL, HOT) with 2\,°C hysteresis at 45\,°C and 85\,°C thresholds. The refresh interval follows
+\begin{equation}
+  t_{\mathrm{REFI}}(T) =
+  \begin{cases}
+    15600 & T < 45\,^{\circ}\mathrm{C} \\
+    7800  & 45\,^{\circ}\mathrm{C} \leq T < 85\,^{\circ}\mathrm{C} \\
+    3900  & T \geq 85\,^{\circ}\mathrm{C}
+  \end{cases}
+\end{equation}
+in DV clock cycles. This mirrors JESD79-5 directed-refresh scaling concepts~\cite{jedec_jesd79_5} and is cross-checked by cocotb tests that sweep temperature and assert band transitions and counter reload values; formal properties P5F1--P5F4 prove band encoding validity and \texttt{tREFI} bounds. For HBM4 reliability, correct refresh pacing under thermal drift is a first-order concern: under-refresh at high temperature risks retention failure, while over-refresh at low temperature wastes bandwidth that AI workloads need for KV-cache streaming.
+
+\textbf{Training sequencer.} Write-leveling and read-training are modelled in \texttt{hbm4\_ctrl\_training}: a request on \texttt{wrlvl\_req\_i} or \texttt{rdlvl\_req\_i} enters TRAIN\_WRLVL or TRAIN\_RDLVL, asserts the corresponding DFI training request, and raises \texttt{inhibit\_cmds\_o} so bank FSMs cannot interleave DRAM traffic during calibration. A watchdog enforces
+\begin{equation}
+  t_{\mathrm{timeout}} = 1024~\text{cycles} \approx 512~\text{ns at 2~GHz};
+\end{equation}
+if the PHY does not acknowledge within this window, the FSM transitions to TRAIN\_ERR. Successful completion pulses \texttt{training\_done\_o} for one cycle. The P9 behavioural PHY model (\texttt{hbm4\_phy\_model.sv}) delays \texttt{dfi\_wrlvl\_ack\_o} by a fixed shift-register interval so end-to-end training paths are exercised in cocotb without a vendor hard macro.
+
+Phase P9 adds five cocotb tests against loopback PHY/DRAM behavioural models. \textbf{This is AI-assisted development of a simulation model, not an AI that simulates silicon physics.} No measured silicon eye diagrams, SI/PI closure, or vendor PHY integration data are presented.
+
+\section{AI-Assisted Development Methodology}
+RTL development followed a division-of-labour contract enforced by repository rules (\texttt{AGENTS.md}, \texttt{CLAUDE.md}): Claude (Anthropic) authored specifications, port tables, cycle-accurate narratives, and SymbiYosys property stubs before any RTL existed; Cursor executed SystemVerilog implementation, cocotb test generation, and CI configuration within lint and formal gates. Claude performed standards research from JEDEC registered documents; nieda-eval provided a quantitative merge criterion independent of all three agents. No phase advanced on human code review alone.
+
+\subsection{Threat to Validity}
+A natural concern with AI-authored RTL is \emph{plausible correctness}: generated code may compile, pass superficial review, and still harbour subtle protocol bugs. We mitigate this threat in two ways that are independent of the AI toolchain. First, every cocotb test compares RTL outputs against a Python golden reference model that encodes the same timing and protocol rules, the reference is human-auditable and predates the AI-generated implementation. Second, 30 SymbiYosys assertions prove invariants (DFI encoding, refresh bands, QoS bounds, PMU safety) via bounded model checking; a passing formal run is evidence against broad classes of corner-case bugs, not merely happy-path simulation. Mutation testing (nieda-eval stage, not run in the v0.2 release gate) provides a third layer planned for v0.3. The harness score is therefore a measure of \emph{verification evidence}, not of AI fluency.
+
+\subsection{Worked Example: Phase P6 Write-Leveling}
+Phase P6 (write-leveling/read-training sequencer) illustrates the full human--AI loop on a concrete feature.
+\par\textbf{Step 1: Assertion spec.} Claude drafted four SymbiYosys properties before RTL: P6F1 (\texttt{inhibit\_cmds} during training), P6F2 (\texttt{training\_err} after 1\,024-cycle timeout), P6F3 (no simultaneous \texttt{wrlvl} and \texttt{rdlvl} requests), and P6F4 (\texttt{training\_done} is a single-cycle pulse).
+\par\textbf{Step 2: RTL generation.} Cursor implemented \texttt{hbm4\_ctrl\_training} with states TRAIN\_IDLE, TRAIN\_WRLVL, TRAIN\_RDLVL, TRAIN\_DONE, and TRAIN\_ERR, driving \texttt{dfi\_wrlvl\_req\_o}/\texttt{dfi\_rdlvl\_req\_o} and asserting \texttt{inhibit\_cmds\_o} in active training.
+\par\textbf{Step 3: Harness gate.} An intermediate nieda-eval run failed below the 80-point merge threshold: cocotb \texttt{test\_wrlvl\_timeout} exposed a missing TRAIN\_ERR transition, and P6F3 flagged overlapping request latches.
+\par\textbf{Step 4: Diagnosis and fix.} Claude traced the failure to sticky \texttt{wrlvl\_req\_q} not clearing on mutual exclusion; Cursor patched the FSM and added five directed P6 tests (\texttt{test\_wrlvl\_normal}, \texttt{test\_wrlvl\_timeout}, \texttt{test\_rdlvl\_normal}, \texttt{test\_training\_inhibits\_traffic}, and mutual-exclusion coverage).
+\par\textbf{Step 5: Release.} Re-run harness scored 100/100; cumulative cocotb count rose from 25 to 30 tests. The final P6 score matches Table~\ref{tab:phases}; the loop terminated on measurable evidence, not on code review alone.
+
+Documented engineering lessons include sv2v package ordering, packed structs for cocotb visibility, and \texttt{INJECT\_EN} parameters instead of synthesis ifdef guards for formal compatibility.
+
+\section{Silicon Path}
+OpenHBM integrates open PDK flows for physical feasibility assessment, not completed silicon validation. CI runs SiliconCompiler \texttt{asicflow} for:
+\begin{itemize}
+  \item \textbf{SKY130}, SkyWater 130\,nm open PDK via \texttt{pd/sc\_flows/sky130.py}.
+  \item \textbf{IHP SG13G2}, IHP 130\,nm open PDK via \texttt{pd/sc\_flows/ihp130.py} and the \texttt{ihp130\_demo} target.
+\end{itemize}
+Top-level tiles \texttt{hw/top/tt\_sky\_tile/} and \texttt{hw/top/tt\_ihp\_tile/} target Tiny Tapeout shuttles~\cite{venn2024tinytapeout}. \textbf{No tapeout has been completed.} Post-synthesis area, instance count, and critical-path delay will be reported once \texttt{sc\_summary.json} artifacts are collected from CI. FPGA emulation on AMD HACC is future work.
+
+\section{Conclusion and Future Work}
+OpenHBM v0.2 demonstrates that an HBM4 memory controller IP can be developed as open source with CI-proven cocotb and formal evidence, a behavioural PHY timing model, and integrated 130\,nm-class PD flows. Immediate next steps are: (i)~Tiny Tapeout submission for first silicon; (ii)~ECC chipkill integration into the datapath; (iii)~FPGA bring-up; and (iv)~funding applications contingent on arXiv DOI assignment.
+
+\subsection{Limitations}
+We state the following limitations explicitly so that readers can assess scope:
+\begin{itemize}
+  \item \textbf{No silicon validation.} No tapeout, lab bring-up, or measured I/O timing has been performed.
+  \item \textbf{No post-layout timing closure.} Synthesis PPA (area, cell count, critical path) is pending collection of \texttt{sc\_summary.json} CI artifacts; place-and-route closure is not reported.
+  \item \textbf{ECC unconnected.} The \texttt{hw/ip/ecc/} block is a stub; chipkill is not on the datapath.
+  \item \textbf{Reduced-channel DV.} Verification defaults to \texttt{NUM\_CHANNELS=4}, not the 32-channel HBM4 production configuration.
+  \item \textbf{Behavioural PHY only.} The PHY model enforces timing constraints in simulation; it is not a silicon-characterised hard macro and carries no SI/PI guarantees.
+  \item \textbf{Incomplete refresh integration.} \texttt{trefi\_cycles\_o} is not yet wired to \texttt{refresh\_mgr}; DRFM scheduling is partial.
+  \item \textbf{Mutation coverage omitted.} The v0.2 release gate skipped the mutation stage (\texttt{--no-mutation}).
+\end{itemize}
+
+\section*{Acknowledgment}
+The authors thank the FOSSi Foundation cocotb maintainers, the YosysHQ SymbiYosys team, and the SiliconCompiler community for open tooling used in this work.
+
+% APA-style references (author-date formatting in text via manual keys)
+\begin{thebibliography}{99}
+
+\bibitem{meza2023opentitan}
+Meza, A., Restuccia, F., Oberg, J., Rizzo, D., \& Kastner, R. (2023).
+\newblock Security verification of the {OpenTitan} hardware root of trust.
+\newblock \emph{IEEE Security \& Privacy, 21}(3), 2--11.
+\newblock \url{https://doi.org/10.1109/MSEC.2023.3251954}
+
+\bibitem{litedram}
+EnjoyDigital. (2014).
+\newblock \emph{LiteDRAM: Small footprint and configurable DRAM core} [Computer software].
+\newblock \url{https://github.com/enjoy-digital/litedram}
+
+\bibitem{kurth2020axi}
+Kurth, A., R\"{o}nninger, W., Benz, T., Cavalcante, M., Schuiki, F., Zaruba, F., \& Benini, L. (2020).
+\newblock An open-source platform for high-performance non-coherent on-chip communication.
+\newblock \emph{arXiv preprint arXiv:2009.05334}.
+\newblock \url{https://doi.org/10.48550/arXiv.2009.05334}
+
+\bibitem{jedec_jesd270_4}
+JEDEC Solid State Technology Association. (2025).
+\newblock \emph{JESD270-4: High bandwidth memory (HBM) DRAM}.
+\newblock Arlington, VA: JEDEC. Published April 16, 2025.
+\newblock \url{https://www.jedec.org/}
+
+\bibitem{jedec_jesd79_5}
+JEDEC Solid State Technology Association. (2020).
+\newblock \emph{JESD79-5: DDR5 SDRAM} (rev. JESD79-5D, 2025).
+\newblock \url{https://www.jedec.org/standards-documents/docs/jesd79-5d}
+
+\bibitem{dfi_group_5_0}
+DDR PHY Interface Group. (2018, May 2).
+\newblock \emph{DFI 5.0 specification for high-speed memory controller and PHY interface}.
+\newblock \url{https://ddr-phy.org/}
+
+\bibitem{cocotb}
+Hodgson, S., Higgs, C., \& FOSSi Foundation. (2024).
+\newblock \emph{cocotb: Coroutine cosimulation testbench} [Computer software].
+\newblock \url{https://github.com/cocotb/cocotb}
+
+\bibitem{venkataraman2021cocotb}
+Venkataraman, V. (2021).
+\newblock A Python-based design verification methodology.
+\newblock \emph{Journal of Universal Science and Technology}.
+\newblock \url{https://jusst.org/wp-content/uploads/2021/06/A-Python-based-Design-Verification-Methodology.pdf}
+
+\bibitem{symbiyosys}
+Wolf, C., \& YosysHQ. (2024).
+\newblock \emph{SymbiYosys: Front-end for Yosys-based formal verification flows} [Computer software].
+\newblock \url{https://github.com/YosysHQ/sby}
+
+\bibitem{wolf2013yosys}
+Wolf, C. (2013).
+\newblock \emph{Design and implementation of the Yosys open synthesis suite} [Bachelor's thesis].
+\newblock Vienna University of Technology.
+
+\bibitem{olofsson2022sc}
+Olofsson, A., Ransohoff, W., \& Moroze, N. (2022).
+\newblock A distributed approach to silicon compilation.
+\newblock In \emph{Proceedings of the 59th ACM/IEEE Design Automation Conference} (pp. 1343--1346).
+\newblock \url{https://doi.org/10.1145/3489517.3530673}
+
+\bibitem{venn2024tinytapeout}
+Venn, M. (2024).
+\newblock Tiny Tapeout: A shared silicon tape-out platform accessible to everyone.
+\newblock \emph{IEEE Solid-State Circuits Magazine, 16}(2), 20--29.
+\newblock \url{https://doi.org/10.1109/MSSC.2024.3381097}
+
+\bibitem{guthaus2016openram}
+Guthaus, M. R., Stine, J. E., Ataei, S., Chen, B., Wu, B., \& Sarwar, M. (2016).
+\newblock OpenRAM: An open-source memory compiler.
+\newblock In \emph{Proceedings of the IEEE/ACM International Conference on Computer-Aided Design (ICCAD)} (pp. 1--6).
+\newblock \url{https://doi.org/10.1145/2966986.2980098}
+
+\bibitem{balkind2016openpiton}
+Balkind, J., McKeown, M., Fu, Y., Nguyen, T., Zhou, Y., Lavrov, A., Shahrad, M., Fuchs, A., Payne, S., Liang, X., Matl, M., \& Wentzlaff, D. (2016).
+\newblock OpenPiton: An open source manycore research framework.
+\newblock In \emph{Proceedings of the 21st ASPLOS} (pp. 217--232).
+\newblock \url{https://doi.org/10.1145/2872362.2872414}
+
+\bibitem{waterman2014riscv}
+Waterman, A., Lee, Y., Patterson, D., \& Asanovi\'{c}, K. (2014).
+\newblock \emph{The RISC-V instruction set manual, volume I: User-level ISA} (Tech. Rep. UCB/EECS-2014-54).
+\newblock University of California, Berkeley.
+\newblock \url{https://riscv.org/technical/specifications/}
+
+\end{thebibliography}
+
+\end{document}

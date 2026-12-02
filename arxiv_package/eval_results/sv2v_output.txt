@@ -1,0 +1,2 @@
+2644 arxiv_package/eval_results/hbm4_ctrl_flat.v
+(wc -l captured 2026-05-26; RTL-only sv2v, no FPV wrapper)

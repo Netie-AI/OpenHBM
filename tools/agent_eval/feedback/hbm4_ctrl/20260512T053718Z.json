@@ -1,0 +1,46 @@
+{
+  "name": "hbm4_ctrl",
+  "score": 70.59,
+  "threshold": 80.0,
+  "passed": false,
+  "stages": [
+    {
+      "stage": "lint",
+      "score_unit": 1.0,
+      "detail": "clean",
+      "hard_fail": false
+    },
+    {
+      "stage": "elab",
+      "score_unit": 1.0,
+      "detail": "clean",
+      "hard_fail": false
+    },
+    {
+      "stage": "sim_pass",
+      "score_unit": 0.0,
+      "detail": "no tests reported (results=/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/results.xml, testcase_nodes=0)",
+      "hard_fail": false
+    },
+    {
+      "stage": "func_cov",
+      "score_unit": 1.0,
+      "detail": "4/4 bins hit (100.0%)",
+      "hard_fail": false
+    },
+    {
+      "stage": "formal",
+      "score_unit": 1.0,
+      "detail": "1/1 sby tasks passed",
+      "hard_fail": false
+    }
+  ],
+  "weights": {
+    "lint": 10.0,
+    "elab": 10.0,
+    "sim_pass": 25.0,
+    "func_cov": 20.0,
+    "formal": 20.0,
+    "mutation": 15.0
+  }
+}

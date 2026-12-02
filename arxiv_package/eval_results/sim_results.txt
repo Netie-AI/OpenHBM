@@ -1,0 +1,471 @@
+Environment OK: Verilator 5.047 devel rev v5.046-216-gd7c484ae8 (mod)
+rm -f /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/results.xml
+"make" -f Makefile /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/results.xml
+make[1]: Entering directory '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv'
+mkdir -p sim_build
+/home/jianhong/oss-cad-suite/bin/verilator -cc --exe -Mdir sim_build --top-module hbm4_ctrl --threads 20 --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/home/jianhong/OpenHBM/.venv/lib/python3.12/site-packages/cocotb/libs -L/home/jianhong/OpenHBM/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator" -Wno-fatal -GNUM_CHANNELS=4 -GBANK_GROUPS=4 -GBANKS_PER_BG=4 -GROW_W=15 -GCOL_W=6 -GT_RCD=4 -GT_RAS=10 -GT_RP=4 -GT_RC=14 /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_dfi_pkg.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_axi4_pkg.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_pkg.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_axi4_slave.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_dfi_bridge.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_pwrdn.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_trefi_ctrl.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_training.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_ras.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_pmu.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_chan_top.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/model/hbm4_phy_model.sv /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/model/hbm4_dram_model.sv /home/jianhong/OpenHBM/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:107:47: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'rc_cnt_q' generates 16 bits.
+                                                                                                       : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.g_bank[15].u_bank'
+  107 |         end else if (req_valid_i && (rc_cnt_q >= P_T_RC)) begin
+      |                                               ^~
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.047
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:136:32: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'rcd_cnt_q' generates 16 bits.
+                                                                                                       : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.g_bank[15].u_bank'
+  136 |         end else if (rcd_cnt_q == P_T_RCD - 1) begin
+      |                                ^~
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:133:42: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'ras_cnt_q' generates 16 bits.
+                                                                                                       : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.g_bank[15].u_bank'
+  133 |         if (refr_pending_d && (ras_cnt_q >= P_T_RAS)) begin
+      |                                          ^~
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:179:25: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'ras_cnt_q' generates 16 bits.
+                                                                                                       : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.g_bank[15].u_bank'
+  179 |           if (ras_cnt_q >= P_T_RAS) begin
+      |                         ^~
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:145:42: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'ras_cnt_q' generates 16 bits.
+                                                                                                       : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.g_bank[15].u_bank'
+  145 |         if (refr_pending_d && (ras_cnt_q >= P_T_RAS)) begin
+      |                                          ^~
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:199:23: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'ras_cnt_q' generates 16 bits.
+                                                                                                       : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.g_bank[15].u_bank'
+  199 |         if (ras_cnt_q >= P_T_RAS) begin
+      |                       ^~
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:207:22: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'rp_cnt_q' generates 16 bits.
+                                                                                                       : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.g_bank[15].u_bank'
+  207 |         if (rp_cnt_q == P_T_RP - 1) begin
+      |                      ^~
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:257:54: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'rc_cnt_q' generates 16 bits.
+                                                                                                       : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.g_bank[15].u_bank'
+  257 |       if (st_q == S_IDLE && req_valid_i && (rc_cnt_q >= P_T_RC) && !refr_pending_q) begin
+      |                                                      ^~
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_axi4_slave.sv:113:28: Operator ADD expects 32 bits on the LHS, but LHS's REPLICATE generates 30 bits.
+                                                                                                         : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.u_axi'
+  113 |     sum   = {24'h0, basec} + beat * inc;
+      |                            ^
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_axi4_slave.sv:124:30: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'aw_lvl' generates 4 bits.
+                                                                                                         : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.u_axi'
+  124 |   assign awready_o = (aw_lvl < FIFO_DEPTH_INT);
+      |                              ^
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_axi4_slave.sv:125:30: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'ar_lvl' generates 4 bits.
+                                                                                                         : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.u_axi'
+  125 |   assign arready_o = (ar_lvl < FIFO_DEPTH_INT);
+      |                              ^
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_axi4_slave.sv:204:38: Operator ADD expects 4 bits on the RHS, but RHS's CONST '2'h1' generates 2 bits.
+                                                                                                         : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.u_axi'
+  204 |       aw_lvl_next_c  = aw_lvl_next_c + PtrW'(1);
+      |                                      ^
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_axi4_slave.sv:219:37: Operator SUB expects 4 bits on the RHS, but RHS's CONST '2'h1' generates 2 bits.
+                                                                                                         : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.u_axi'
+  219 |       aw_lvl_next_c = aw_lvl_next_c - PtrW'(1);
+      |                                     ^
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_axi4_slave.sv:232:38: Operator ADD expects 4 bits on the RHS, but RHS's CONST '2'h1' generates 2 bits.
+                                                                                                         : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.u_axi'
+  232 |       ar_lvl_next_c  = ar_lvl_next_c + PtrW'(1);
+      |                                      ^
+%Warning-WIDTHEXPAND: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_axi4_slave.sv:247:37: Operator SUB expects 4 bits on the RHS, but RHS's CONST '2'h1' generates 2 bits.
+                                                                                                         : ... note: In instance 'hbm4_ctrl.g_channel[3].u_chan.u_axi'
+  247 |       ar_lvl_next_c = ar_lvl_next_c - PtrW'(1);
+      |                                     ^
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[0].u_chan.u_sched.g_serve_class.unnamedblk2.picked' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+                ... For warning description see https://verilator.org/warn/LATCH?v=5.047
+                ... Use "/* verilator lint_off LATCH */" and lint_on around source to disable this message.
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[0].u_chan.u_sched.g_serve_class.unnamedblk2.unnamedblk3.unnamedblk4.cand' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[0].u_chan.u_sched.g_serve_class.unnamedblk2.unnamedblk5.unnamedblk6.cand2' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[0].u_chan.u_sched.g_next.unnamedblk9.nxt' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[0].u_chan.u_sched.g_next.unnamedblk10.adv' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[0].u_chan.u_sched.g_next.unnamedblk10.unnamedblk11.unnamedblk12.cand3' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[0].u_chan.u_sched.g_next.unnamedblk10.nxt2' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[1].u_chan.u_sched.g_serve_class.unnamedblk2.picked' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[1].u_chan.u_sched.g_serve_class.unnamedblk2.unnamedblk3.unnamedblk4.cand' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[1].u_chan.u_sched.g_serve_class.unnamedblk2.unnamedblk5.unnamedblk6.cand2' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[1].u_chan.u_sched.g_next.unnamedblk9.nxt' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[1].u_chan.u_sched.g_next.unnamedblk10.adv' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[1].u_chan.u_sched.g_next.unnamedblk10.unnamedblk11.unnamedblk12.cand3' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[1].u_chan.u_sched.g_next.unnamedblk10.nxt2' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[2].u_chan.u_sched.g_serve_class.unnamedblk2.picked' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[2].u_chan.u_sched.g_serve_class.unnamedblk2.unnamedblk3.unnamedblk4.cand' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[2].u_chan.u_sched.g_serve_class.unnamedblk2.unnamedblk5.unnamedblk6.cand2' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[2].u_chan.u_sched.g_next.unnamedblk9.nxt' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[2].u_chan.u_sched.g_next.unnamedblk10.adv' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[2].u_chan.u_sched.g_next.unnamedblk10.unnamedblk11.unnamedblk12.cand3' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[2].u_chan.u_sched.g_next.unnamedblk10.nxt2' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[3].u_chan.u_sched.g_serve_class.unnamedblk2.picked' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[3].u_chan.u_sched.g_serve_class.unnamedblk2.unnamedblk3.unnamedblk4.cand' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3: Latch inferred for signal 'hbm4_ctrl.g_channel[3].u_chan.u_sched.g_serve_class.unnamedblk2.unnamedblk5.unnamedblk6.cand2' (not all control paths of combinational always assign a value)
+                                                                                                : ... Suggest use of always_latch for intentional latches
+   73 |   always_comb begin : g_serve_class
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[3].u_chan.u_sched.g_next.unnamedblk9.nxt' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[3].u_chan.u_sched.g_next.unnamedblk10.adv' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[3].u_chan.u_sched.g_next.unnamedblk10.unnamedblk11.unnamedblk12.cand3' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-LATCH: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:128:3: Latch inferred for signal 'hbm4_ctrl.g_channel[3].u_chan.u_sched.g_next.unnamedblk10.nxt2' (not all control paths of combinational always assign a value)
+                                                                                                 : ... Suggest use of always_latch for intentional latches
+  128 |   always_comb begin : g_next
+      |   ^~~~~~~~~~~
+%Warning-UNOPTFLAT: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:42:28: Signal unoptimizable: Circular combinational logic: 'hbm4_ctrl.g_channel[0].u_chan.u_sched.found'
+   42 |   logic                    found;
+      |                            ^~~~~
+                    ... For warning description see https://verilator.org/warn/UNOPTFLAT?v=5.047
+                    ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:42:28:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.found
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:121:3:      Example path: ALWAYS
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:25:55:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.bank_cmd_accepted_o
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:25:55:      Example path: ASSIGNW
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_chan_top.sv:242:36:      Example path: hbm4_ctrl.g_channel[0].u_chan.b_cmd_accept
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_chan_top.sv:351:41:      Example path: ASSIGNW
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:28:35:      Example path: hbm4_ctrl.g_channel[0].u_chan.g_bank[0].u_bank.cmd_accepted_i
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:75:3:      Example path: ALWAYS
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:24:35:      Example path: hbm4_ctrl.g_channel[0].u_chan.g_bank[0].u_bank.cmd_valid_o
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:24:35:      Example path: ASSIGNW
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_chan_top.sv:238:36:      Example path: hbm4_ctrl.g_channel[0].u_chan.b_cmd_valid
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:13:57:      Example path: ASSIGNW
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:13:57:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.bank_cmd_valid_i
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:64:3:      Example path: ALWAYS
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:38:28:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.class_pending
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3:      Example path: ALWAYS
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:40:28:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.serve_class
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:102:3:      Example path: ALWAYS
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:42:28:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.found
+%Warning-UNOPTFLAT: /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:41:28: Signal unoptimizable: Circular combinational logic: 'hbm4_ctrl.g_channel[0].u_chan.u_sched.win_id'
+   41 |   bank_addr_t              win_id;
+      |                            ^~~~~~
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:41:28:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.win_id
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:121:3:      Example path: ALWAYS
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:25:55:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.bank_cmd_accepted_o
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:25:55:      Example path: ASSIGNW
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_chan_top.sv:242:36:      Example path: hbm4_ctrl.g_channel[0].u_chan.b_cmd_accept
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_chan_top.sv:351:41:      Example path: ASSIGNW
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:28:35:      Example path: hbm4_ctrl.g_channel[0].u_chan.g_bank[0].u_bank.cmd_accepted_i
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:75:3:      Example path: ALWAYS
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:24:35:      Example path: hbm4_ctrl.g_channel[0].u_chan.g_bank[0].u_bank.cmd_valid_o
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_bank_fsm.sv:24:35:      Example path: ASSIGNW
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_chan_top.sv:238:36:      Example path: hbm4_ctrl.g_channel[0].u_chan.b_cmd_valid
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:13:57:      Example path: ASSIGNW
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:13:57:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.bank_cmd_valid_i
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:64:3:      Example path: ALWAYS
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:38:28:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.class_pending
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:73:3:      Example path: ALWAYS
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:40:28:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.serve_class
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:102:3:      Example path: ALWAYS
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:42:28:      Example path: hbm4_ctrl.g_channel[0].u_chan.u_sched.found
+                    /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/../rtl/hbm4_ctrl_scheduler.sv:121:3:      Example path: ALWAYS
+- V e r i l a t i o n   R e p o r t: Verilator 5.047 devel rev v5.046-216-gd7c484ae8 (mod)
+- Verilator: Built from 1.133 MB sources in 17 modules, into 6.598 MB in 23 C++ files needing 0.001 MB
+- Verilator: Walltime 3.503 s (elab=0.052, cvt=2.192, bld=0.000); cpu 2.536 s on 1 threads; allocated 82.273 MB
+make -C sim_build  -f Vtop.mk
+make[2]: Entering directory '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/sim_build'
+g++  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -Os  -c -o verilator.o /home/jianhong/OpenHBM/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated.o /home/jianhong/oss-cad-suite/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_dpi.o /home/jianhong/oss-cad-suite/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_vpi.o /home/jianhong/oss-cad-suite/share/verilator/include/verilated_vpi.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_threads.o /home/jianhong/oss-cad-suite/share/verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -x c++-header Vtop__pch.h -o Vtop__pch.h.fast.gch
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c Vtop.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c Vtop___024root__0.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c Vtop___024root__1.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c Vtop___024root__2.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c Vtop___024root__3.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c Vtop_hbm4_ctrl_axi4_slave__pi5__0.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c Vtop_hbm4_ctrl_bank_fsm__pi6__0.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c Vtop_hbm4_ctrl_bank_fsm__pi6__1.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c Vtop_hbm4_ctrl_bank_fsm__pi6__2.cpp
+g++ -Os  -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c Vtop__Dpi.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -x c++-header Vtop__pch.h -o Vtop__pch.h.slow.gch
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop___024root__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop___024root__0__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop_hbm4_ctrl_axi4_slave__pi5__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop_hbm4_ctrl_axi4_slave__pi5__0__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop_hbm4_ctrl_bank_fsm__pi6__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop_hbm4_ctrl_bank_fsm__pi6__0__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop_hbm4_ctrl_dfi_pkg__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop_hbm4_ctrl_pkg__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop__Syms__ctor__0__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop__Syms__ctor__1__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop__Syms__ctor__2__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop__Syms__dtor__0__Slow.cpp
+g++   -I.  -MMD -I/home/jianhong/oss-cad-suite/share/verilator/include -I/home/jianhong/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c Vtop__Syms__Slow.cpp
+g++    verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/home/jianhong/OpenHBM/.venv/lib/python3.12/site-packages/cocotb/libs -L/home/jianhong/OpenHBM/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+make[2]: Leaving directory '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/sim_build'
+Environment OK: Verilator 5.047 devel rev v5.046-216-gd7c484ae8 (mod)
+/home/jianhong/OpenHBM/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:69: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f /mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv/results.xml
+COCOTB_TEST_MODULES=test_hbm4_ctrl COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=hbm4_ctrl TOPLEVEL_LANG=verilog \
+         sim_build/Vtop  -Wno-fatal -GNUM_CHANNELS=4 -GBANK_GROUPS=4 -GBANKS_PER_BG=4 -GROW_W=15 -GCOL_W=6 -GT_RCD=4 -GT_RAS=10 -GT_RP=4 -GT_RC=14   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /home/jianhong/OpenHBM/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.047 devel
+     0.00ns INFO     cocotb                             Seeding Python random module with 1779779402
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/jianhong/OpenHBM/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_single_rw_no_conflict (1/50)
+  4050.00ns INFO     cocotb.regression                  test_hbm4_ctrl.test_single_rw_no_conflict passed
+  4050.00ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_timing_t_rcd (2/50)
+  4210.00ns INFO     cocotb.regression                  test_hbm4_ctrl.test_timing_t_rcd passed
+  4210.00ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_bank_interleave (3/50)
+  4470.01ns INFO     cocotb.regression                  test_hbm4_ctrl.test_bank_interleave passed
+  4470.01ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_refresh_handshake (4/50)
+  6940.01ns INFO     cocotb.regression                  test_hbm4_ctrl.test_refresh_handshake passed
+  6940.01ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_row_conflict (5/50)
+ 27000.01ns INFO     cocotb.regression                  test_hbm4_ctrl.test_row_conflict passed
+ 27000.01ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_axi4_single_write (6/50)
+ 27170.01ns INFO     cocotb.regression                  test_hbm4_ctrl.test_axi4_single_write passed
+ 27170.01ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_axi4_wrap_decerr (7/50)
+ 27280.01ns INFO     cocotb.regression                  test_hbm4_ctrl.test_axi4_wrap_decerr passed
+ 27280.01ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_axi4_backpressure (8/50)
+ 27570.01ns INFO     cocotb.regression                  test_hbm4_ctrl.test_axi4_backpressure passed
+ 27570.01ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_multichan_independent (9/50)
+ 27940.02ns INFO     cocotb.regression                  test_hbm4_ctrl.test_multichan_independent passed
+ 27940.02ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_multichan_refresh_all (10/50)
+ 30400.02ns INFO     cocotb.regression                  test_hbm4_ctrl.test_multichan_refresh_all passed
+ 30400.02ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_dfi_act_encoding (11/50)
+ 30570.02ns INFO     cocotb.regression                  test_hbm4_ctrl.test_dfi_act_encoding passed
+ 30570.02ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_dfi_rd_encoding (12/50)
+ 30920.02ns INFO     cocotb.regression                  test_hbm4_ctrl.test_dfi_rd_encoding passed
+ 30920.02ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_dfi_wr_encoding (13/50)
+ 31270.02ns INFO     cocotb.regression                  test_hbm4_ctrl.test_dfi_wr_encoding passed
+ 31270.02ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_dfi_ctrlupd_handshake (14/50)
+ 72310.03ns INFO     cocotb.regression                  test_hbm4_ctrl.test_dfi_ctrlupd_handshake passed
+ 72310.03ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_dfi_phyupd_ack (15/50)
+ 72410.03ns INFO     cocotb.regression                  test_hbm4_ctrl.test_dfi_phyupd_ack passed
+ 72410.03ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_powerdown_entry (16/50)
+                                                            All banks idle + pwrdn_req enters CHAN_PD and asserts LP req.
+ 72550.03ns INFO     cocotb.regression                  test_hbm4_ctrl.test_powerdown_entry passed
+ 72550.03ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_powerdown_exit (17/50)
+                                                            From CHAN_PD, exit_req returns to CHAN_ACTIVE after T_XPDLL.
+ 72850.03ns INFO     cocotb.regression                  test_hbm4_ctrl.test_powerdown_exit passed
+ 72850.03ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_selfref_entry (18/50)
+                                                            sref_req_i enters CHAN_SREF.
+ 72990.03ns INFO     cocotb.regression                  test_hbm4_ctrl.test_selfref_entry passed
+ 72990.03ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_selfref_exit_timing (19/50)
+                                                            After SREF exit, remain in CHAN_SREF_EXIT until T_XSR elapses.
+ 75270.04ns INFO     cocotb.regression                  test_hbm4_ctrl.test_selfref_exit_timing passed
+ 75270.04ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_no_cmd_during_pd (20/50)
+                                                            While in CHAN_PD, AXI4 write must not assert DFI cs_n.
+ 75610.04ns INFO     cocotb.regression                  test_hbm4_ctrl.test_no_cmd_during_pd passed
+ 75610.04ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_trefi_normal_band (21/50)
+                                                            At 65°C, trefi_cycles must equal TREFI_BASE=7800.
+ 75680.04ns INFO     cocotb.regression                  test_hbm4_ctrl.test_trefi_normal_band passed
+ 75680.04ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_trefi_hot_band (22/50)
+                                                            At 90°C, trefi_cycles must equal TREFI_HOT=3900.
+ 75770.04ns INFO     cocotb.regression                  test_hbm4_ctrl.test_trefi_hot_band passed
+ 75770.04ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_trefi_cold_band (23/50)
+                                                            At 30°C, trefi_cycles must equal TREFI_COLD=15600.
+ 75860.04ns INFO     cocotb.regression                  test_hbm4_ctrl.test_trefi_cold_band passed
+ 75860.04ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_trefi_hysteresis_cold_to_normal (24/50)
+                                                            Enter COLD band at 30°C.
+ 76010.05ns INFO     cocotb.regression                  test_hbm4_ctrl.test_trefi_hysteresis_cold_to_normal passed
+ 76010.05ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_trefi_hysteresis_hot_to_normal (25/50)
+                                                            Enter HOT band at 90°C.
+ 76160.05ns INFO     cocotb.regression                  test_hbm4_ctrl.test_trefi_hysteresis_hot_to_normal passed
+ 76160.05ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_wrlvl_normal (26/50)
+                                                            wrlvl_req → DFI req → ack → training_done pulse, back to IDLE.
+ 76320.05ns INFO     cocotb.regression                  test_hbm4_ctrl.test_wrlvl_normal passed
+ 76320.05ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_rdlvl_normal (27/50)
+                                                            rdlvl_req → DFI req → ack → training_done pulse, back to IDLE.
+ 76480.05ns INFO     cocotb.regression                  test_hbm4_ctrl.test_rdlvl_normal passed
+ 76480.05ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_wrlvl_timeout (28/50)
+                                                            No ack within 1024 cycles → training_err_o asserts.
+ 86850.05ns INFO     cocotb.regression                  test_hbm4_ctrl.test_wrlvl_timeout passed
+ 86850.05ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_err_clears_on_new_req (29/50)
+                                                            training_err_o clears when a new training req is issued.
+ 97240.06ns INFO     cocotb.regression                  test_hbm4_ctrl.test_err_clears_on_new_req passed
+ 97240.06ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_training_inhibits_traffic (30/50)
+                                                            During write leveling, an AXI4 write must not produce
+ 97380.06ns INFO     cocotb.regression                  test_hbm4_ctrl.test_training_inhibits_traffic passed
+ 97380.06ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_qos_p0_write (31/50)
+                                                            P0 QoS AXI write completes without error.
+ 97770.06ns INFO     cocotb.regression                  test_hbm4_ctrl.test_qos_p0_write passed
+ 97770.06ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_qos_p3_write (32/50)
+                                                            P3 (background) QoS write also completes — no starvation lockout.
+ 98860.06ns INFO     cocotb.regression                  test_hbm4_ctrl.test_qos_p3_write passed
+ 98860.06ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_qos_starvation_flag (33/50)
+                                                            With only P0 traffic for QOS_STARVATION_LIMIT cycles,
+ 99720.06ns INFO     cocotb.regression                  test_hbm4_ctrl.test_qos_starvation_flag passed
+ 99720.06ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_qos_mixed_priority (34/50)
+                                                            Issue P1 read; must complete with OKAY.
+ 99880.07ns INFO     cocotb.regression                  test_hbm4_ctrl.test_qos_mixed_priority passed
+ 99880.07ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_page_policy_open (35/50)
+                                                            With page_policy tied to 0 (open page, P7 default),
+100220.07ns INFO     cocotb.regression                  test_hbm4_ctrl.test_page_policy_open passed
+100220.07ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_ras_ce_interrupt (36/50)
+                                                            CE pulse via inject_ce_i asserts ce_intr_o next cycle.
+100300.07ns INFO     cocotb.regression                  test_hbm4_ctrl.test_ras_ce_interrupt passed
+100300.07ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_ras_ue_interrupt (37/50)
+                                                            UE pulse via inject_ue_i asserts ue_intr_o and increments ue_count_o.
+100380.07ns INFO     cocotb.regression                  test_hbm4_ctrl.test_ras_ue_interrupt passed
+100380.07ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_ras_interrupt_clear (38/50)
+                                                            ce_clr_i deasserts ce_intr_o.
+100480.07ns INFO     cocotb.regression                  test_hbm4_ctrl.test_ras_interrupt_clear passed
+100480.07ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_ras_log_fifo (39/50)
+                                                            Three CE errors produce three log entries readable in order.
+100660.08ns INFO     cocotb.regression                  test_hbm4_ctrl.test_ras_log_fifo passed
+100660.08ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_ras_ce_count_saturate (40/50)
+                                                            CE counter increments monotonically (saturation checked by P8.F4).
+100820.08ns INFO     cocotb.regression                  test_hbm4_ctrl.test_ras_ce_count_saturate passed
+100820.08ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_phy_model_instantiation (41/50)
+                                                            Simulation elaborates with PHY/DRAM model sources (no X on DFI observables).
+100980.08ns INFO     cocotb.regression                  test_hbm4_ctrl.test_phy_model_instantiation passed
+100980.08ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_dfi_cs_n_deasserts_on_cmd (42/50)
+                                                            AXI4 write path eventually drives DFI cs_n active (command issued).
+101210.08ns INFO     cocotb.regression                  test_hbm4_ctrl.test_dfi_cs_n_deasserts_on_cmd passed
+101210.08ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_e2e_write_no_crash (43/50)
+                                                            Full AXI4 write completes without sim crash or timeout.
+102180.08ns INFO     cocotb.regression                  test_hbm4_ctrl.test_e2e_write_no_crash passed
+102180.08ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_e2e_read_no_crash (44/50)
+                                                            Full AXI4 read completes; data may be 0 (DRAM model not in DUT hierarchy).
+102340.09ns INFO     cocotb.regression                  test_hbm4_ctrl.test_e2e_read_no_crash passed
+102340.09ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_training_ack_via_phy (45/50)
+                                                            Write leveling: DFI req from training FSM; ack after fixed latency
+102780.09ns INFO     cocotb.regression                  test_hbm4_ctrl.test_training_ack_via_phy passed
+102780.09ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_pmu_normal_state (46/50)
+                                                            After reset, PMU is in NORMAL state.
+102890.09ns INFO     cocotb.regression                  test_hbm4_ctrl.test_pmu_normal_state passed
+102890.09ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_pmu_throttle_on_high_activity (47/50)
+                                                            Continuous AXI4 writes for PMU_WINDOW cycles should
+114950.09ns INFO     cocotb.regression                  test_hbm4_ctrl.test_pmu_throttle_on_high_activity passed
+114950.09ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_pmu_gated_on_idle (48/50)
+                                                            After PMU_IDLE_CNT idle cycles, PMU should be GATED or still NORMAL.
+117810.09ns INFO     cocotb.regression                  test_hbm4_ctrl.test_pmu_gated_on_idle passed
+117810.09ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_pmu_activity_counter (49/50)
+                                                            activity_cnt_o increments with commands, resets at window boundary.
+118170.10ns INFO     cocotb.regression                  test_hbm4_ctrl.test_pmu_activity_counter passed
+118170.10ns INFO     cocotb.regression                  running test_hbm4_ctrl.test_pmu_page_policy_wires (50/50)
+                                                            PMU page_policy_o drives scheduler.page_policy_i.
+118330.10ns INFO     cocotb.regression                  test_hbm4_ctrl.test_pmu_page_policy_wires passed
+118330.10ns INFO     cocotb.regression                  *************************************************************************************************************
+                                                        ** TEST                                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************************
+                                                        ** test_hbm4_ctrl.test_single_rw_no_conflict             PASS        4050.00           0.17      23860.94  **
+                                                        ** test_hbm4_ctrl.test_timing_t_rcd                      PASS         160.00           0.05       3494.07  **
+                                                        ** test_hbm4_ctrl.test_bank_interleave                   PASS         260.00           0.04       6696.00  **
+                                                        ** test_hbm4_ctrl.test_refresh_handshake                 PASS        2470.00           0.11      22784.91  **
+                                                        ** test_hbm4_ctrl.test_row_conflict                      PASS       20060.00           0.59      34030.36  **
+                                                        ** test_hbm4_ctrl.test_axi4_single_write                 PASS         170.00           0.02       8499.45  **
+                                                        ** test_hbm4_ctrl.test_axi4_wrap_decerr                  PASS         110.00           0.02       4659.02  **
+                                                        ** test_hbm4_ctrl.test_axi4_backpressure                 PASS         290.00           0.04       7032.00  **
+                                                        ** test_hbm4_ctrl.test_multichan_independent             PASS         370.00           0.03      13118.20  **
+                                                        ** test_hbm4_ctrl.test_multichan_refresh_all             PASS        2460.00           0.14      18056.91  **
+                                                        ** test_hbm4_ctrl.test_dfi_act_encoding                  PASS         170.00           0.02       8170.27  **
+                                                        ** test_hbm4_ctrl.test_dfi_rd_encoding                   PASS         350.00           0.04       8445.29  **
+                                                        ** test_hbm4_ctrl.test_dfi_wr_encoding                   PASS         350.00           0.02      17004.44  **
+                                                        ** test_hbm4_ctrl.test_dfi_ctrlupd_handshake             PASS       41040.00           0.95      43358.81  **
+                                                        ** test_hbm4_ctrl.test_dfi_phyupd_ack                    PASS         100.00           0.02       4674.88  **
+                                                        ** test_hbm4_ctrl.test_powerdown_entry                   PASS         140.00           0.01      23785.11  **
+                                                        ** test_hbm4_ctrl.test_powerdown_exit                    PASS         300.00           0.10       3062.86  **
+                                                        ** test_hbm4_ctrl.test_selfref_entry                     PASS         140.00           0.01      11649.31  **
+                                                        ** test_hbm4_ctrl.test_selfref_exit_timing               PASS        2280.00           0.02     115128.30  **
+                                                        ** test_hbm4_ctrl.test_no_cmd_during_pd                  PASS         340.00           0.01      63932.02  **
+                                                        ** test_hbm4_ctrl.test_trefi_normal_band                 PASS          70.00           0.00      21832.65  **
+                                                        ** test_hbm4_ctrl.test_trefi_hot_band                    PASS          90.00           0.00      28301.96  **
+                                                        ** test_hbm4_ctrl.test_trefi_cold_band                   PASS          90.00           0.00      19454.32  **
+                                                        ** test_hbm4_ctrl.test_trefi_hysteresis_cold_to_normal   PASS         150.00           0.00      40381.89  **
+                                                        ** test_hbm4_ctrl.test_trefi_hysteresis_hot_to_normal    PASS         150.00           0.00      42582.05  **
+                                                        ** test_hbm4_ctrl.test_wrlvl_normal                      PASS         160.00           0.01      30740.36  **
+                                                        ** test_hbm4_ctrl.test_rdlvl_normal                      PASS         160.00           0.00      47747.62  **
+                                                        ** test_hbm4_ctrl.test_wrlvl_timeout                     PASS       10370.00           0.09     116192.55  **
+                                                        ** test_hbm4_ctrl.test_err_clears_on_new_req             PASS       10390.00           0.19      54486.54  **
+                                                        ** test_hbm4_ctrl.test_training_inhibits_traffic         PASS         140.00           0.03       4287.24  **
+                                                        ** test_hbm4_ctrl.test_qos_p0_write                      PASS         390.00           0.01      49984.19  **
+                                                        ** test_hbm4_ctrl.test_qos_p3_write                      PASS        1090.00           0.01     102623.98  **
+                                                        ** test_hbm4_ctrl.test_qos_starvation_flag               PASS         860.00           0.01      94644.88  **
+                                                        ** test_hbm4_ctrl.test_qos_mixed_priority                PASS         160.00           0.00      38370.09  **
+                                                        ** test_hbm4_ctrl.test_page_policy_open                  PASS         340.00           0.01      50949.18  **
+                                                        ** test_hbm4_ctrl.test_ras_ce_interrupt                  PASS          80.00           0.00      25983.31  **
+                                                        ** test_hbm4_ctrl.test_ras_ue_interrupt                  PASS          80.00           0.01       9460.87  **
+                                                        ** test_hbm4_ctrl.test_ras_interrupt_clear               PASS         100.00           0.00      30435.72  **
+                                                        ** test_hbm4_ctrl.test_ras_log_fifo                      PASS         180.00           0.00      47295.55  **
+                                                        ** test_hbm4_ctrl.test_ras_ce_count_saturate             PASS         160.00           0.00      37357.65  **
+                                                        ** test_hbm4_ctrl.test_phy_model_instantiation           PASS         160.00           0.01      16866.29  **
+                                                        ** test_hbm4_ctrl.test_dfi_cs_n_deasserts_on_cmd         PASS         230.00           0.01      25536.55  **
+                                                        ** test_hbm4_ctrl.test_e2e_write_no_crash                PASS         970.00           0.01      94710.50  **
+                                                        ** test_hbm4_ctrl.test_e2e_read_no_crash                 PASS         160.00           0.00      37233.29  **
+                                                        ** test_hbm4_ctrl.test_training_ack_via_phy              PASS         440.00           0.01      72726.12  **
+                                                        ** test_hbm4_ctrl.test_pmu_normal_state                  PASS         110.00           0.00      23578.17  **
+                                                        ** test_hbm4_ctrl.test_pmu_throttle_on_high_activity     PASS       12060.00           0.13      96070.47  **
+                                                        ** test_hbm4_ctrl.test_pmu_gated_on_idle                 PASS        2860.00           0.02     120234.88  **
+                                                        ** test_hbm4_ctrl.test_pmu_activity_counter              PASS         360.00           0.00      75407.19  **
+                                                        ** test_hbm4_ctrl.test_pmu_page_policy_wires             PASS         160.00           0.00      43730.80  **
+                                                        *************************************************************************************************************
+                                                        ** TESTS=50 PASS=50 FAIL=0 SKIP=0                                  118330.10           3.25      36415.85  **
+                                                        *************************************************************************************************************
+- :0: Verilog $finish
+make[1]: Leaving directory '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/dv'
