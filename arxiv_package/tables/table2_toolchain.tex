@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Verification Toolchain}
+\label{tab:tools}
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Tool} & \textbf{Version} & \textbf{Role} \\
+\midrule
+Verilator & 5.047 (oss-cad) & Simulation backend \\
+cocotb & 2.0.1 & Python test framework \\
+SymbiYosys & oss-cad build & Formal verification front-end \\
+bitwuzla & oss-cad build & SMT solver (BMC engine) \\
+sv2v & 0.0.12 & SV$\rightarrow$Verilog for formal \\
+Verible & oss-cad build & Lint (always\_ff style) \\
+Python & 3.12.4 & Harness + test driver \\
+\bottomrule
+\end{tabular}
+\end{table}

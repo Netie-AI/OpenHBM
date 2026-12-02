@@ -1,0 +1,66 @@
+{
+  "workflow_id": "idea_to_paper",
+  "version": "1.0.0",
+  "title": "Cortex Universal Idea→Paper",
+  "modes": ["one_shot", "step_by_step"],
+  "docs": {
+    "spine": "docs/cortex/UNIVERSAL_SPINE.md",
+    "grounding": "docs/cortex/GROUNDING.md",
+    "one_shot": "docs/cortex/ONE_SHOT_PROMPT.md",
+    "step_by_step": "docs/cortex/STEP_BY_STEP.md"
+  },
+  "agents": [
+    "orchestrator",
+    "research",
+    "method_spec",
+    "executor",
+    "verifier",
+    "facts",
+    "paper",
+    "grounding"
+  ],
+  "prompts_dir": "docs/cortex/agents/",
+  "domains": [
+    "software",
+    "ml",
+    "semiconductor",
+    "design",
+    "lab_chem",
+    "humanities",
+    "culture_movement"
+  ],
+  "domains_dir": "docs/cortex/domains/",
+  "gate": {
+    "default_min_score": 80,
+    "retry_budget_per_phase": 3
+  },
+  "handoff_schema": {
+    "stage": "string",
+    "domain": "string",
+    "phase_id": "string",
+    "status": "pass|fail|blocked|awaiting_user|awaiting_capture",
+    "score": "number?",
+    "gate": "number?",
+    "feedback_path": "string?",
+    "next_action": "string",
+    "claims_touched": "string[]",
+    "grounding_mode": "digital_only|sim_plus_optional_sensor|requires_capture",
+    "artifacts": "string[]"
+  },
+  "artifacts": [
+    "research/BRIEF.md",
+    "research/CLAIMS.json",
+    "method/PHASE_PLAN.md",
+    "method/SUCCESS.json",
+    "feedback/",
+    "knowledge/00_verified_facts.md",
+    "paper/"
+  ],
+  "reference_example": "docs/cortex/examples/openhbm_v0.2.md",
+  "semiconductor_tools": {
+    "harness": "python -m tools.agent_eval.harness.run --ip <ip>",
+    "phase_gate": "tools/cortex_flow/run_phase_gate.sh",
+    "capture": "python -m tools.cortex_flow.capture_eval_artifacts",
+    "facts": "python -m tools.cortex_flow.gen_verified_facts"
+  }
+}

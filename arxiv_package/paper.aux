@@ -1,0 +1,71 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{jedec_jesd270_4}
+\citation{waterman2014riscv}
+\citation{guthaus2016openram}
+\citation{meza2023opentitan}
+\citation{litedram}
+\citation{kurth2020axi}
+\citation{meza2023opentitan}
+\citation{dfi_group_5_0}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{1}{section.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces OpenHBM vs.\ nearest open and commercial DRAM controller alternatives.}}{1}{table.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:comparison}{{I}{1}{OpenHBM vs.\ nearest open and commercial DRAM controller alternatives}{table.caption.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Architecture}{1}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Datapath}{1}{subsection.3.1}\protected@file@percent }
+\citation{cocotb,venkataraman2021cocotb}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces RTL Module Inventory, hbm4\_ctrl v0.2}}{2}{table.caption.2}\protected@file@percent }
+\newlabel{tab:modules}{{II}{2}{RTL Module Inventory, hbm4\_ctrl v0.2}{table.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces hbm4\_ctrl top-level architecture (host AXI4 $\rightarrow $ controller $\rightarrow $ DFI~5.0 PHY shim). The PHY boundary is behavioural simulation-only; ECC is a stub in v0.2.}}{2}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:arch}{{1}{2}{hbm4\_ctrl top-level architecture (host AXI4 $\rightarrow $ controller $\rightarrow $ DFI~5.0 PHY shim). The PHY boundary is behavioural simulation-only; ECC is a stub in v0.2}{figure.caption.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Per-bank DRAM timing FSM (\texttt  {hbm4\_ctrl\_bank\_fsm}). Counter-qualified transitions enforce \texttt  {tRCD}, \texttt  {tRAS}, \texttt  {tRP}, and \texttt  {tRC} before commands issue to the DFI bridge.}}{2}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:bankfsm}{{2}{2}{Per-bank DRAM timing FSM (\texttt {hbm4\_ctrl\_bank\_fsm}). Counter-qualified transitions enforce \texttt {tRCD}, \texttt {tRAS}, \texttt {tRP}, and \texttt {tRC} before commands issue to the DFI bridge}{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Supporting Subsystems}{2}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Parameters and Limitations}{2}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Verification Methodology}{2}{section.4}\protected@file@percent }
+\citation{wolf2013yosys,symbiyosys}
+\citation{olofsson2022sc}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Channel power-down/self-refresh FSM (\texttt  {hbm4\_ctrl\_pwrdn}). Entry requires all banks idle; exit from self-refresh waits \texttt  {T\_XSR}=200 cycles before traffic resumes.}}{3}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:pwrdn}{{3}{3}{Channel power-down/self-refresh FSM (\texttt {hbm4\_ctrl\_pwrdn}). Entry requires all banks idle; exit from self-refresh waits \texttt {T\_XSR}=200 cycles before traffic resumes}{figure.caption.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Three-layer verification: cocotb dynamic simulation, SymbiYosys formal BMC, and SiliconCompiler ASIC PD in CI, unified by the nieda-eval harness.}}{3}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:vflow}{{4}{3}{Three-layer verification: cocotb dynamic simulation, SymbiYosys formal BMC, and SiliconCompiler ASIC PD in CI, unified by the nieda-eval harness}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Layer 1: cocotb Behavioral Co-Simulation}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Per-Phase Verification Summary, hbm4\_ctrl v0.2}}{3}{table.caption.7}\protected@file@percent }
+\newlabel{tab:phases}{{III}{3}{Per-Phase Verification Summary, hbm4\_ctrl v0.2}{table.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Per-phase nieda-eval scores (all 100/100) and cumulative cocotb test count from v0.1 through P10.}}{3}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:score}{{5}{3}{Per-phase nieda-eval scores (all 100/100) and cumulative cocotb test count from v0.1 through P10}{figure.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Verification Toolchain}}{3}{table.caption.9}\protected@file@percent }
+\newlabel{tab:tools}{{IV}{3}{Verification Toolchain}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Layer 2: SymbiYosys Formal Verification}{3}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Layer 3: SiliconCompiler ASIC PD in CI}{3}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}nieda-eval Harness}{3}{subsection.4.4}\protected@file@percent }
+\citation{jedec_jesd79_5}
+\@writefile{toc}{\contentsline {section}{\numberline {V}PHY Behavioral Model}{4}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}AI-Assisted Development Methodology}{4}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Threat to Validity}{4}{subsection.6.1}\protected@file@percent }
+\citation{venn2024tinytapeout}
+\bibcite{meza2023opentitan}{1}
+\bibcite{litedram}{2}
+\bibcite{kurth2020axi}{3}
+\bibcite{jedec_jesd270_4}{4}
+\bibcite{jedec_jesd79_5}{5}
+\bibcite{dfi_group_5_0}{6}
+\bibcite{cocotb}{7}
+\bibcite{venkataraman2021cocotb}{8}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Worked Example: Phase P6 Write-Leveling}{5}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Silicon Path}{5}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Conclusion and Future Work}{5}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-A}}Limitations}{5}{subsection.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{5}{section*.11}\protected@file@percent }
+\bibcite{symbiyosys}{9}
+\bibcite{wolf2013yosys}{10}
+\bibcite{olofsson2022sc}{11}
+\bibcite{venn2024tinytapeout}{12}
+\bibcite{guthaus2016openram}{13}
+\bibcite{balkind2016openpiton}{14}
+\bibcite{waterman2014riscv}{15}
+\gdef \@abspage@last{6}

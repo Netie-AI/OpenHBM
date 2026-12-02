@@ -1,0 +1,34 @@
+\begin{table}[t]
+\caption{RTL Module Inventory, hbm4\_ctrl v0.2}
+\label{tab:modules}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.46\columnwidth}p{0.50\columnwidth}@{}}
+\toprule
+\textbf{File} & \textbf{Function} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Packages}} \\
+hbm4\_ctrl\_pkg.sv & Parameters, FSM types, timing constants \\
+hbm4\_ctrl\_axi4\_pkg.sv & AXI4 response/burst enums \\
+hbm4\_ctrl\_dfi\_pkg.sv & DFI 5.0 command types and widths \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Modules}} \\
+hbm4\_ctrl\_axi4\_slave.sv & AXI4 full slave, depth-4 FIFOs, DECERR \\
+hbm4\_ctrl\_bank\_fsm.sv & Per-bank DRAM timing FSM (7 states) \\
+hbm4\_ctrl\_scheduler.sv & DWRR QoS arbiter, starvation guard \\
+hbm4\_ctrl\_dfi\_bridge.sv & DFI 5.0 command bridge, ctrlupd FSM \\
+hbm4\_ctrl\_pwrdn.sv & Power-down/self-refresh FSM \\
+hbm4\_ctrl\_trefi\_ctrl.sv & Temperature-aware refresh controller \\
+hbm4\_ctrl\_training.sv & Write-leveling/read-training sequencer \\
+hbm4\_ctrl\_ras.sv & RAS: CE/UE latch, log FIFO, counters \\
+hbm4\_ctrl\_pmu.sv & Activity monitor, throttle, GATED state \\
+hbm4\_ctrl\_chan\_top.sv & Per-channel wrapper (all modules) \\
+hbm4\_ctrl.sv & Top: \texttt{NUM\_CHANNELS} instances of chan\_top \\
+\bottomrule
+\end{tabular}
+\par\vspace{1mm}
+\parbox{\columnwidth}{\centering\footnotesize
+\textit{Note:} Source lines (\texttt{wc -l} on \texttt{*.sv}): 2,654.
+sv2v-flattened netlist for formal verification: 2,644.}
+\end{table}

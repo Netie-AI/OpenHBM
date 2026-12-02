@@ -1,0 +1,14 @@
+﻿bc95d62 feat(hbm4_ctrl): P10 PMU + robustness pass 100/100
+0f78f19 feat(hbm4_ctrl): P9 HBM4 PHY/DRAM behavioural models 100/100
+2ad16a8 feat(hbm4_ctrl): P8 RAS error injection 100/100
+53f0581 feat(hbm4_ctrl): P7 QoS DWRR scheduler 100/100
+7d636aa feat(hbm4_ctrl): P6 write-leveling/read-training 100/100
+af4125a Co-authored-by:
+66b2e3c feat(hbm4_ctrl): P4 power-down FSM 100/100
+b64fb1c Co-authored-by:
+1219b1c Co-authored-by:
+5e6e568 feat(hbm4_ctrl): P2 16-channel scale-out
+2e6e3c2 feat(hbm4_ctrl): P1 AXI4 full compliance 100/100
+4d78a9e feat(refresh_mgr): 100/100 nieda-eval ΓÇö sim 9/9, formal PASS, lint clean, cov 100%
+2477922 feat(refresh_mgr): v0.1 ΓÇö DRFM + PRAC top-K + credits + liveness proof
+29803f0 Initial commit of OpenHBM project workspace and configuration

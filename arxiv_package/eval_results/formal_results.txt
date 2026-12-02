@@ -1,0 +1,85 @@
+SBY 15:10:28 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Removing directory '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness'.
+SBY 15:10:28 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_dfi_pkg.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_dfi_pkg.sv'.
+SBY 15:10:28 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_axi4_pkg.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_axi4_pkg.sv'.
+SBY 15:10:28 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_pkg.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_pkg.sv'.
+SBY 15:10:28 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_axi4_slave.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_axi4_slave.sv'.
+SBY 15:10:28 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_bank_fsm.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_bank_fsm.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_scheduler.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_scheduler.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_dfi_bridge.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_dfi_bridge.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_pwrdn.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_pwrdn.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_trefi_ctrl.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_trefi_ctrl.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_training.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_training.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_ras.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_ras.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_pmu.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_pmu.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_chan_top.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_chan_top.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_abs.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_abs.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] Copy '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_wrapper.sv' to '/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src/hbm4_ctrl_wrapper.sv'.
+SBY 15:10:29 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: smtbmc bitwuzla
+SBY 15:10:30 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] base: starting process "cd hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:10:31 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] base: Warning: Replacing memory \log_addr_mem_q with list of registers. See hbm4_ctrl_flat.v:1593
+SBY 15:10:31 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] base: Warning: Replacing memory \log_bank_mem_q with list of registers. See hbm4_ctrl_flat.v:1592
+SBY 15:10:31 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] base: Warning: Replacing memory \log_type_mem_q with list of registers. See hbm4_ctrl_flat.v:1591
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] base: finished (returncode=0)
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] prep: starting process "cd hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/model; yosys -ql design_prep.log design_prep.ys"
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] prep: finished (returncode=0)
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] smt2: starting process "cd hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] smt2: finished (returncode=0)
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: starting process "cd hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 24  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 15:10:32 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 20..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 20..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 21..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 21..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 22..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 22..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assumptions in step 23..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Checking assertions in step 23..
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: ##   0:00:00  Status: passed
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: finished (returncode=0)
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] engine_0: Status returned by engine: pass
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] summary: engine_0 did not produce any traces
+SBY 15:10:33 [hw/ip/hbm4_ctrl/fpv/hbm4_ctrl_liveness] DONE (PASS, rc=0)

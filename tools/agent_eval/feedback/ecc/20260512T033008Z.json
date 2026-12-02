@@ -1,0 +1,46 @@
+{
+  "name": "ecc",
+  "score": 79.53,
+  "threshold": 80.0,
+  "passed": false,
+  "stages": [
+    {
+      "stage": "lint",
+      "score_unit": 0.76,
+      "detail": "/mnt/c/Users/oojia/OpenHBM/hw/ip/ecc/rtl/ecc_chipkill.sv:48:1-6: `endif should be followed on the same line by a comment that matches the opening `ifdef/`ifndef. (SYNTHESIS) [Style: endif-comment] [endif-comment]\n/mnt/c/Users/oojia/OpenHBM/hw/ip/ecc/rtl/ecc_secded.sv:97:1-6: `endif should be followed on the same line by a comment that matches the opening `ifdef/`ifndef. (SYNTHESIS) [Style: endif-comment] [endif-comment]\n/mnt/c/Users/oojia/OpenHBM/hw/ip/ecc/rtl/gf_tables.inc.sv:2:31-35: When an unpacked dimension range is zero-based ([0:N-1]), declare size as [N] instead. [Style: unpacked-ordering] [unpacked-dimensions-range-ordering]\n/mnt/c/Users/oojia/OpenHBM/hw/ip/ecc/rtl/gf_tables.inc.sv:516:31-35: When an unpacked dimension range is zero-based ([0:N-1]), declare size as [N] instead. [Style: unpacked-ordering] [unpacked-dimensions-range-ordering]",
+      "hard_fail": false
+    },
+    {
+      "stage": "elab",
+      "score_unit": 1.0,
+      "detail": "clean",
+      "hard_fail": false
+    },
+    {
+      "stage": "sim_pass",
+      "score_unit": 1.0,
+      "detail": "5/5 passed under verilator (rc=0); results=results.xml; testcase_nodes=5",
+      "hard_fail": false
+    },
+    {
+      "stage": "func_cov",
+      "score_unit": 1.0,
+      "detail": "5/5 bins hit (100.0%)",
+      "hard_fail": false
+    },
+    {
+      "stage": "formal",
+      "score_unit": 0.5,
+      "detail": "1/2 sby tasks passed\nFAIL: ecc_secded_correction.sby (rc=1)",
+      "hard_fail": false
+    }
+  ],
+  "weights": {
+    "lint": 10,
+    "elab": 10,
+    "sim_pass": 20,
+    "func_cov": 15,
+    "formal": 30,
+    "mutation": 15
+  }
+}

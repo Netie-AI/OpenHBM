@@ -1,0 +1,46 @@
+{
+  "name": "hbm4_ctrl",
+  "score": 34.82,
+  "threshold": 80.0,
+  "passed": false,
+  "stages": [
+    {
+      "stage": "lint",
+      "score_unit": 0.96,
+      "detail": "/mnt/c/Users/oojia/OpenHBM/hw/ip/hbm4_ctrl/rtl/hbm4_ctrl_axi4_slave.sv:74:27-40: Non-type localparam names must be styled with CamelCase [Style: constants] [parameter-name-style]",
+      "hard_fail": false
+    },
+    {
+      "stage": "elab",
+      "score_unit": 0.0,
+      "detail": "verilator not on PATH",
+      "hard_fail": false
+    },
+    {
+      "stage": "sim_pass",
+      "score_unit": 0.0,
+      "detail": "verilator missing",
+      "hard_fail": false
+    },
+    {
+      "stage": "func_cov",
+      "score_unit": 1.0,
+      "detail": "2/2 bins hit (100.0%)",
+      "hard_fail": false
+    },
+    {
+      "stage": "formal",
+      "score_unit": 0.0,
+      "detail": "sby (SymbiYosys) not on PATH",
+      "hard_fail": false
+    }
+  ],
+  "weights": {
+    "lint": 10.0,
+    "elab": 10.0,
+    "sim_pass": 25.0,
+    "func_cov": 20.0,
+    "formal": 20.0,
+    "mutation": 15.0
+  }
+}
